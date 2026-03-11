@@ -49,7 +49,7 @@ def main():
 
 
     # über die Gruppen von df iterieren 
-    for name, gruppe in df.gruppen:
+    for name, gruppe in df.gruppen: # type: ignore
         
         # ungültige Gruppenname ignorieren 
         if name in ["Reserve", "nan", "MUSS", ""]:
@@ -85,8 +85,8 @@ def main():
         package.build_package(pf_dict.get("pkg_path"))
                        
         # standart IEC_path und Var_path in jedem Anlagenordner reinkopieren
-        shutil.copy(pfade_intern.get("IEC_path"), pfade_intern.get("anlagen_ordner")) # überschreibt ggf. vorhandene Dateien    
-        shutil.copy(pfade_intern.get("Var_path"), pfade_intern.get("anlagen_ordner"))  # überschreibt ggf. vorhandene Dateien
+        shutil.copy(pfade_intern.get("IEC_path"), pfade_intern.get("anlagen_ordner")) # type: ignore # überschreibt ggf. vorhandene Dateien    
+        shutil.copy(pfade_intern.get("Var_path"), pfade_intern.get("anlagen_ordner"))  # type: ignore # überschreibt ggf. vorhandene Dateien
 
     # sast_var und sast_st erstellen 
     sast.build_sast_dateien(pf_dict.get("sast_var_path"),pf_dict.get("sast_st_path"),package.objekt,package)
