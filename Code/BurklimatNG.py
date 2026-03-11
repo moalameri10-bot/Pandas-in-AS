@@ -1,0 +1,69 @@
+from pathlib import Path
+from JsonRules import JsonRules
+
+class BurklimatNG:
+    """
+    Generiert NG‑Variablen anhand eines Regelwerks und eines DataFrames.
+    """
+
+    def __init__(self, rulepath):
+        self.rules_engine = JsonRules(rulepath)
+    
+    def var_global(self, df) -> str:
+        """Erzeugt den kompletten VAR‑Abschnitt aus dem DataFrame."""
+        lines = []
+
+        for _, row in df.iterrows():
+            varname = row["Datenpunkte(14)"]
+            if "reserve" in str(varname).lower():
+                continue
+            self._var_based_on_HW_type(row, lines)
+            self._var_based_on_burklimat_typ(row, lines)
+        return "\n".join(lines)
+    
+    def _var_based_on_HW_type(self, row, lines) -> str:
+        """
+        Fügt Deklarationen basierend auf der Hardware‑Kategorie hinzu.
+        """
+        method = "hw_global_var"
+        rules_HW_type = self.rules_engine.get_rules_from_json(method)
+        
+        for datentyp in rules_HW_type:
+
+            if self.rules_engine.conditions_fulfilled(method, datentyp, row, None):
+
+                for action in self.rules_engine.get_actions(method, datentyp):
+                    prefix = action["prefix"]
+                    datatype = action["datatype"]
+                    name = row["Datenpunkte(14)"]
+                    lines.append(f"{prefix}{name} : {datatype};")
+                    return lines
+      
+    def _var_based_on_burklimat_typ(self, row, lines) -> str:
+        """
+        Ergänzt weitere Zeilen je nach Burklimat‑Typ mit Template‑Strings.
+        """
+        method = "burklimat_global_var"
+        rules_burklimat_type = self.rules_engine.get_rules_from_json(method)
+                
+        for datentyp in rules_burklimat_type:
+
+            if self.rules_engine.conditions_fulfilled(method, datentyp, row, None):
+
+                for action in self.rules_engine.get_actions(method, datentyp):
+
+                    values = {
+                        "VarName": str(row["Datenpunkte(14)"]),
+                        "VarText": str(row["Klartext(maximal 42 Zeichen)"]),
+                        "VarGruppe": str(row["Datenpunkte(14)"])[:7],
+                        "VarUnit": str(row["Einheit"]),
+                        "VarKomma": str(row["Komma-position"]),
+                        "VarAktWert": str(row["AP/SWmin"])
+                    }
+                    template = action["template"].format(**values)                       
+                    lines.append(template)
+        return lines
+                    
+    def build_ng_datei(self, df, output_path):
+        """Schreibt die generierten globalen Variablen in eine Datei."""
+        Path(output_path).write_text(self.var_global(df), encoding="utf-8")
