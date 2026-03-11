@@ -103,7 +103,7 @@ class BundRLD(SoftwaredatenpunktErzeuger):
 
     def build_groups(self, name) -> str:
         """Sortiert und bereitet eine Gruppe vor; gibt den Gruppennamen zurück."""
-        gruppe = self.gruppen.get_group(name)
+        gruppe = self.gruppen.get_group(name) # type: ignore
         self.sort_ascending(by=["Modul-Nr.", "IO-Nr"], df=gruppe)
         gruppen_name = self._build_group_name(name)
         self._prepare_groups(gruppe)
