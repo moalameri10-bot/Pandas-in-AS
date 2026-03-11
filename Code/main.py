@@ -1,0 +1,116 @@
+import os
+import shutil
+import traceback
+import datetime
+from PathManager import PathManager
+from BundRLD import BundRLD
+from Networks import Networks
+from SastcGenerator import SastcGenerator
+from Package import Package
+from IODateien import IODateien
+from BurklimatNG import BurklimatNG
+
+#für Debuggen 
+#from logging_setup import setup_logging
+
+
+def main():
+
+    # Pfade Objekte erstellen und setzen
+    pfade=PathManager()
+    pfade.build_projekt()
+    pf_dict=pfade.build()
+    
+
+    # package Objekt für package.pkg erstellen
+    package = Package()
+    # package Baum erstellen 
+    package.set_package()
+    # network Objekt für cyclic.ld erstellen
+    network = Networks() 
+
+
+    # Data Frame Objekt erstellen
+    df = BundRLD(pf_dict.get("excel_path_var"),pf_dict.get("rulepath"),pf_dict.get("excel_path_ref"),pf_dict.get("excel_path_allgemein"),network.element)
+    # Excel Datei mit Software Datenpunkte erstellen
+    df.extract_excel_with_softwrare_dp(pf_dict.get("excel_path_output"))    
+
+    #IOMapping- und IOMonitoring-Datei erstellen
+    iodateien=IODateien(pf_dict.get("IOMonitoring_input"), pf_dict.get("IOMapping_input"))
+    iodateien.build_monitoring(df.df,pf_dict.get("IOMonitoring_output"))
+    iodateien.build_mapping(df.df,pf_dict.get("IOMapping_output"))
+    
+    #globale Variable-Datei erstellen 
+    gl_var = BurklimatNG(pf_dict.get("rulepath"))
+    gl_var.build_ng_datei(df.df,pf_dict.get("BurklimatNG_output"))
+
+    # Sast Objekt erstellen für SAST.var und SASTCyclic.st
+    sast=SastcGenerator(pf_dict.get("data_dir"),df.anlagen_anzahl)
+
+
+    # über die Gruppen von df iterieren 
+    for name, gruppe in df.gruppen:
+        
+        # ungültige Gruppenname ignorieren 
+        if name in ["Reserve", "nan", "MUSS", ""]:
+            continue    
+        
+        # df gruppennamen setzen
+        gruppen_name_safe=df.build_groups(name)      
+        
+        # Package- und Network-Baum erweitern 
+        package.set_objekt_element(gruppen_name_safe)
+        network.set_networks()
+
+        # Sast linen bauen  
+        sast.set_l_l1_l2_vl(gruppen_name_safe)
+        
+        # über die Zeilen vom Dataframe iterieren 
+        for idx, zeile in gruppe.iterrows():      
+            
+            # Ladder Diagramm für Cyclic.ld bauen 
+            df.build_ladder_diagram(zeile, network.element)
+
+            # weitere Sast linen bauen 
+            sast.set_l1_l4_l5(zeile)
+            
+        # Pfade und Ordnern für Hardware  
+        pfade.build_and_create("anlagen_ordner",gruppen_name_safe=gruppen_name_safe)
+        pfade_intern=pfade.build(loop=False,gruppen_name_safe=gruppen_name_safe)
+        
+        # ld_Dateien erstellen
+        df.create_ld_file(pfade_intern.get("ld_path"),network.get_networks())
+
+        # Package.pkg-Datei zusammensetzen     
+        package.build_package(pf_dict.get("pkg_path"))
+                       
+        # standart IEC_path und Var_path in jedem Anlagenordner reinkopieren
+        shutil.copy(pfade_intern.get("IEC_path"), pfade_intern.get("anlagen_ordner")) # überschreibt ggf. vorhandene Dateien    
+        shutil.copy(pfade_intern.get("Var_path"), pfade_intern.get("anlagen_ordner"))  # überschreibt ggf. vorhandene Dateien
+
+    # sast_var und sast_st erstellen 
+    sast.build_sast_dateien(pf_dict.get("sast_var_path"),pf_dict.get("sast_st_path"),package.objekt,package)
+
+
+if __name__ == "__main__":
+    
+    try:
+        #für Debuggen 
+        #setup_logging()
+        print ("Die Dateien werden erstellt.\nBitte Warte.....")
+        main()
+        print ("Die Dateien wurden erfolgreich erstellt.")
+        input("Drück Enter zum Beenden")
+
+    except Exception:
+
+        timestamp = datetime.datetime.now().strftime("%Y.%m.%d_%H-%M")
+        log_filename = os.path.join(f"error_{timestamp}.log")
+
+        # Fehler in eine Datei schreiben
+        with open(log_filename, "w", encoding="utf-8") as f:
+            f.write(f"Fehlerprotokoll vom {timestamp}\n\n")
+            traceback.print_exc(file=f)
+
+        print(f"Ein Fehler ist aufgetreten! Details findest du in {log_filename}.")
+        input("Drück Enter zum Beenden")
