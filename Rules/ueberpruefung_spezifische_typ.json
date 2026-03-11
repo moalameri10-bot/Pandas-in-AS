@@ -1,0 +1,95 @@
+{
+  "klappe_auf": {
+    "conditions": [
+      "lambda row, datapoint_set: (str(row['Datenpunkte(14)'])[:7] + 'BMxx' + str(row['Datenpunkte(14)'])[11:-3] + str(int(str(row['Datenpunkte(14)'])[-3:]) + 1).zfill(3)) in datapoint_set"
+    ],
+    "actions": [
+      {
+        "set": { "klappe_art": "Auf" }
+      }
+    ]
+  },
+
+  "klappe_zu": {
+    "conditions": [
+      "lambda row, datapoint_set: (str(row['Datenpunkte(14)'])[:7] + 'BMxx' + str(row['Datenpunkte(14)'])[11:-3] + str(int(str(row['Datenpunkte(14)'])[-3:]) - 1).zfill(3)) in datapoint_set"
+    ],
+    "actions": [
+      {
+        "set": { "klappe_art": "Zu" }
+      }
+    ]
+  },
+
+  "oertlich": {
+    "conditions": [
+      "lambda row, datapoint_set: (str(row['Datenpunkte(14)'])[:7] + 'OExx' + str(row['Datenpunkte(14)'])[11:]) in datapoint_set"
+    ],
+    "actions": [
+      {
+        "modify_datentyp": {
+          "BkSgSt": "BkSgStOert",
+          "BkSb": "BkSbOert"
+        }
+      }
+    ]
+  },
+
+  "betriebsmeldung": {
+    "conditions": [
+      "lambda row, datapoint_set: (str(row['Datenpunkte(14)'])[:7] + 'BMxx' + str(row['Datenpunkte(14)'])[11:]) in datapoint_set"
+    ],
+    "actions": [
+      {
+        "set": { "bm": 1 }
+      }
+    ],
+    "else_actions": [
+      {
+        "modify_datentyp": {
+          "BkSbOert": "BkSbOertOhBM"
+        }
+      }
+    ]
+  },
+
+  "rueckmeldeverzug": {
+    "conditions": [
+      "lambda row, datapoint_set: (str(row['Datenpunkte(14)'])[:7] + 'SBxR' + str(row['Datenpunkte(14)'])[11:]) in datapoint_set"
+    ],
+    "actions": [
+      {
+        "set": { "rmv": 1 },
+        "modify_datentyp": {
+          "BkSb": "BkSbOhRMV"
+        }
+      }
+    ]
+  },
+
+  "istwert": {
+    "conditions": [
+      "lambda row, datapoint_set: (str(row['Datenpunkte(14)'])[:7] + 'GxxR' + str(row['Datenpunkte(14)'])[11:]) in datapoint_set"
+    ],
+    "actions": [
+      {
+        "set": { "ist_wert": 1 },
+        "modify_datentyp": {
+          "BkSgSt": "BkSgStOhG"
+        }
+      }
+    ]
+  },
+
+  "stoermeldung": {
+    "conditions": [
+      "lambda row, datapoint_set: (str(row['Datenpunkte(14)'])[:7] + 'SMxx' + str(row['Datenpunkte(14)'])[11:]) in datapoint_set"
+    ],
+    "actions": [
+      {
+        "set": { "sm_almk": 1 }
+      }
+    ]
+  }
+}
+

@@ -1,0 +1,102 @@
+{
+  "BkAl": {
+    "conditions": [
+      "lambda row: row['Datentyp'] == 'BkAl'"
+    ],
+    "actions": [
+      {
+        "template": "{VarName} : BkAl := (Klartext:='{VarText}',Gruppe:='{VarGruppe}'); (*{VarText}*)"
+      }
+    ]
+  },
+  "BkAp": {
+    "conditions": [
+      "lambda row: row['Datentyp'] == 'BkAp'"
+    ],
+    "actions": [
+      {
+        "template": "{VarName} : BkAp := (Kpos:={VarKomma},Gruppe:='{VarGruppe}',Klartext:='{VarText}',Unit:='{VarUnit}',OG:=9999,UG:=0); (*{VarText}*)"
+      }
+    ]
+  },
+  "BkBa": {
+    "conditions": [
+      "lambda row: row['Datentyp'] == 'BkBa'"
+    ],
+    "actions": [
+      {
+        "template": "{VarName} : BkBa := (BAmax:=1,Klartext:='{VarText}',Gruppe:='{VarGruppe}',BA0_Name:='Aus',BA1_Name:='Ein'); (*{VarText}*)"
+      }
+    ]
+  },
+  "BkBp": {
+    "conditions": [
+      "lambda row: row['Datentyp'] == 'BkBp'"
+    ],
+    "actions": [
+      {
+        "template": "{VarName} : BkBp := (Klartext:='{VarText}',BP0_Name:='Aus',BP1_Name:='Ein',Gruppe:='{VarGruppe}'); (*{VarText}*)"
+      }
+    ]
+  },
+  "BkRk": {
+    "conditions": [
+      "lambda row: row['Datentyp'] == 'BkRk'"
+    ],
+    "actions": [
+      {
+        "template": "{VarName} : BkRk := (KposXW:=1,KposY:=1,Klartext:='{VarText}',UnitY:='%',Unit:='°C',Gruppe:='{VarGruppe}',Ymax:=1000,Ymin:=0,Kp:=100,Ti:=300,OG:=1000,UG:=0,Int:=1,Xwg:=1,Y0:=0); (*{VarText}*)"
+      }
+    ]
+  },
+  "BkSb": {
+    "conditions": [
+      "lambda row: row['Datentyp'] == 'BkSb'"
+    ],
+    "actions": [
+      {
+        "template": "{VarName} : BkSb := (Klartext:='{VarText}',Smax:=1,SB0_Name:='Aus',SB1_Name:='Ein',SB0_RmName:='Aus',SB1_RmName:='Ein',Gruppe:='{VarGruppe}'); (*{VarText}*)"
+      }
+    ]
+  },
+  "BkSw": {
+    "conditions": [
+      "lambda row: row['Datentyp'] == 'BkSw'"
+    ],
+    "actions": [
+      {
+        "template": "{VarName} : BkSw := (Kpos:={VarKomma},SWaut:={VarAktWert},Gruppe:='{VarGruppe}',Klartext:='{VarText}',Unit:='{VarUnit}'); (*{VarText}*)"
+      }
+    ]
+  },
+  "BkZl": {
+    "conditions": [
+      "lambda row: row['Datentyp'] == 'BkZl'"
+    ],
+    "actions": [
+      {
+        "template": "{VarName} : BkZl := (Klartext:='{VarText}',OG:=9999,Unit:='{VarUnit}',Kpos:={VarKomma},Gruppe:='{VarGruppe}'); (*{VarText}*)"
+      }
+    ]
+  },
+  "BkSbKl": {
+    "conditions": [
+      "lambda row: row['Datentyp'] == 'BkSbKl'"
+    ],
+    "actions": [
+      {
+        "template": "{VarName} : BkSbKl := (Klartext:='{VarText}',Gruppe:='{VarGruppe}'); (*{VarText}*)"
+      }
+    ]
+  },
+  "BkSgSt": {
+    "conditions": [
+      "lambda row: row['Datentyp'] == 'BkSgSt'"
+    ],
+    "actions": [
+      {
+        "template": "{VarName} : BkSgSt := (Klartext:='{VarText}',Gruppe:='{VarGruppe}'); (*{VarText}*)"
+      }
+    ]
+  }
+}

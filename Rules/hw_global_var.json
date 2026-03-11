@@ -1,0 +1,58 @@
+{
+  "AI": {
+    "conditions": [
+      "lambda row: row['Typ'] in ['AI','AT']"
+    ],
+    "actions": [
+      {"prefix": "AI_", "datatype": "INT"},
+      {"prefix": "KL_", "datatype": "AInNorm"}
+    ]
+  },
+
+  "AO": {
+    "conditions": [
+      "lambda row: row['Typ'] == 'AO'"
+    ],
+    "actions": [
+      {"prefix": "AO_", "datatype": "INT"},
+      {"prefix": "KL_", "datatype": "AOutNorm"},
+      {"prefix": "M_", "datatype": "INT"}
+    ]
+  },
+
+  "DI": {
+    "conditions": [
+      "lambda row: row['Typ'] == 'DI'"
+    ],
+    "actions": [
+      {"prefix": "DI_", "datatype": "BOOL"}
+    ]
+  },
+
+  "DO": {
+    "conditions": [
+      "lambda row: row['Typ'] == 'DO'"
+    ],
+    "actions": [
+      {"prefix": "DO_", "datatype": "BOOL"}
+    ]
+  },
+
+  "DO_BkSb": {
+    "conditions": [
+      "lambda row: row['Typ'] == 'DO' and 'BkSb' in str(row['Datentyp'])"
+    ],
+    "actions": [
+      {"prefix": "M_", "datatype": "BOOL"}
+    ]
+  },
+
+  "DO_BkSgQs": {
+    "conditions": [
+      "lambda row: row['Typ'] == 'DO' and 'BkSgQs' in str(row['Datentyp'])"
+    ],
+    "actions": [
+      {"prefix": "M_", "datatype": "INT"}
+    ]
+  }
+}

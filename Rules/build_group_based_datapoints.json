@@ -1,0 +1,82 @@
+{
+  "BkAp": {
+    "conditions": [
+      "lambda row, df: any(x in str(row['Signal-art']) for x in ['PT100','2 - 10','4 - 20'])"
+    ],
+    "actions":[
+      {
+        "Datenpunkte(14)": {
+          "9": "D",
+          "10": "B"
+        },
+        "Klartext(maximal 42 Zeichen)": " FBR",
+        "Datentyp": "BkAl",
+        "columns": ["Datenpunkte(14)", "Klartext(maximal 42 Zeichen)", "Datentyp"]
+      }
+    ]
+  },
+
+  "BkSb": {
+    "conditions": [
+      "lambda row, datapoint_set: ((str(row['Datenpunkte(14)'])[:7] + 'BMxx' + str(row['Datenpunkte(14)'])[11:]) in datapoint_set and 'NSx' not in str(row['Datenpunkte(14)']))"
+    ],
+
+    "actions": [
+      {
+        "Datenpunkte(14)": { "10": "R" },
+        "Klartext(maximal 42 Zeichen)": " RMV",
+        "Datentyp": "BkAl",
+        "columns": ["Datenpunkte(14)", "Klartext(maximal 42 Zeichen)", "Datentyp"]
+      },
+      {
+        "Datenpunkte(14)":{ 
+          "7": "Z",
+          "8":"A",
+          "9":"E",
+          "10":"x"
+        },
+        "Klartext(maximal 42 Zeichen)": " BStd",
+        "Datentyp": "BkZl",
+        
+        "Einheit": "Std",
+        "Komma-position": 0,
+        "columns": [
+          "Datenpunkte(14)",
+          "Klartext(maximal 42 Zeichen)",
+          "Datentyp",
+          "Einheit",
+          "Komma-position"
+        ]
+      }
+    ]
+  },
+
+  "BkSbKl": {
+    "conditions": [
+    "lambda row, datapoint_set:  (str(row['Datenpunkte(14)'])[:7]+ 'BMxx'+ str(row['Datenpunkte(14)'])[11:]) in datapoint_set"
+    ],
+    "actions": [
+      {
+        "Datenpunkte(14)": { "10": "R" },
+        "Klartext(maximal 42 Zeichen)": " RMV",
+        "Datentyp": "BkAl",
+        "columns": ["Datenpunkte(14)", "Klartext(maximal 42 Zeichen)", "Datentyp"]
+      }
+    ]
+  },
+
+  "BkSgSt": {
+    
+    "conditions": [
+    "lambda row, datapoint_set:  (str(row['Datenpunkte(14)'])[:7]+ 'Yxxx'+ str(row['Datenpunkte(14)'])[11:]) in datapoint_set"
+    ],
+    "actions": [
+      {
+        "Datenpunkte(14)": { "10": "R" },
+        "Klartext(maximal 42 Zeichen)": " Lfz",
+        "Datentyp": "BkAl",
+        "columns": ["Datenpunkte(14)", "Klartext(maximal 42 Zeichen)", "Datentyp"]
+      }
+    ]
+  }
+}
