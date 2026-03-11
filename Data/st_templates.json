@@ -1,0 +1,15 @@
+{
+  "st_header": [
+    "(********************************************************************\n* COPYRIGHT -- BMW Group\n********************************************************************\n* Programm: SAST\n* Datei: SASTCyclic.st\n* Autor: q152894 - Kalbe Sebastian\n* Erstellt: 21. September 2012\n********************************************************************\n* Implementierung des Programms SAST\n********************************************************************)\n\nPROGRAM _CYCLIC\n\n(* TODO : Hier alle Burklimat Alarme eintragen *)"
+  ],
+  "st_lines": ["\nErrors :=0;"],
+  "st_lines_1": [],
+  "st_lines_2": ["\n(* Altwertvergleich *)\n\nErrors := "],
+  "st_content": "\nIF Errors > Errors_OLD THEN\n    New_Error := TRUE;\nELSE\n    New_Error := FALSE;\nEND_IF;\n\n(* Übertragen des Altwerts *)\nErrors_OLD := Errors;\n\n(* Zeit eintragen *)\nFlanke.IN := New_Error;\nFlanke.PT := T#5s;\nFlanke();\n",
+  "st_lines_3": ["st_content"], 
+  "st_lines_4": ["\n(* Freigeben des Ausgangs *)\nSAMMELSTOERUNG := NOT ((UST_Status.ALnLe AND (Errors > 0)) AND NOT Flanke.Q);"],
+  "st_lines_5": ["(*\n(*Sammelstörungen auf Rack 1*)"],
+  "st_var_header": "(********************************************************************\n* COPYRIGHT -- BMW Group\n********************************************************************\n* Programm: ErrorHandler\n* Datei: ErrorHandler.var\n* Autor: q152894\n* Erstellt: 21. September 2012\n********************************************************************\n* Lokale Variablen des Programms ErrorHandler\n********************************************************************)",
+  "st_standart_var": ["VAR"],
+  "st_var_line": ["Errors : INT;\nErrors_OLD : INT;\nNew_Error : BOOL;\nFlanke : TOF;"]
+}
