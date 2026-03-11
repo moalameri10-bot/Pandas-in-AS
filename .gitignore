@@ -1,0 +1,21 @@
+{\rtf1}
+# Python
+__pycache__/
+*.pyc
+
+# Virtual Environments
+venv/
+.env/
+.venv/
+
+# VS Code
+.vscode/
+
+# Logs
+*.log
+
+# Executables
+*.exe
+
+# Inhalt von SPS_Import_Dateien
+*SPS_Import_Dateien/
