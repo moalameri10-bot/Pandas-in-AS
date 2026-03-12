@@ -29,7 +29,7 @@ class IODateien:
         df = df.fillna("").astype(str).apply(lambda x: x.str.strip())
 
         # Filter: nur gültige Karten und IO-Maps
-        mask = (~df["Karte"].isin(["0", "nan", ""])) & (~df["IO-Map"].isin(["0", "nan", ""]) & (~df["Datenpunkte(14)"].isin(["Reserve","nan"])))
+        mask = (~df["Karte"].isin(["0", "nan", ""])) & (~df["IO-Map"].isin(["0", "nan", ""]) & (~df["Datenpunkte(14)"].isin(["Reserve","nan",""])))
         df_valid = df[mask].copy()
 
         # Erste Zeile überspringen
