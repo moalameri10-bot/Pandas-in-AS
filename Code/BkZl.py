@@ -22,9 +22,9 @@ def create_BkZl_Network(klarterxtganz,datenpunkt,networks,typ_flag,bm):
 	
 	row2=ET.SubElement(network,"row")
 	if bm == 1 : 
-		zaelereringang = datenpunkt[:7] + "BMxx" + datenpunkt[11:]+".Wert"
+		zaelereringang = datenpunkt[:7] + "BMxx" + datenpunkt[11:]+"_Wert"
 	else :
-		zaelereringang = datenpunkt[:7] + "SBxx" + datenpunkt[11:]+".S1"
+		zaelereringang = datenpunkt[:7] + "SBxx" + datenpunkt[11:]+"_S1"
 
 	contact1=ET.SubElement(row2,"contact")
 	contact1.set("type","open")

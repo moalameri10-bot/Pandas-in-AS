@@ -79,7 +79,7 @@ def create_BkSbKl_Network(klarterxtganz,datenpunkt,networks,
 	empty14 = ET.SubElement(row3, "empty")
 
 	row4 = ET.SubElement(network, "row")
-	bm_wert = datenpunkt[:7] + "BMxx" + datenpunkt[11:-3] + str(int(datenpunkt[-3:]) + 1).zfill(3)   + ".Wert"
+	bm_wert = datenpunkt[:7] + "BMxx" + datenpunkt[11:-3] + str(int(datenpunkt[-3:]) + 1).zfill(3)   + "_Wert"
 	"""if bm == 1: 
 		bm_wert = datenpunkt[:7] + "BMxx" + datenpunkt[11:] + ".Wert"
 	else:
@@ -106,7 +106,7 @@ def create_BkSbKl_Network(klarterxtganz,datenpunkt,networks,
 
 	contact3=ET.SubElement(row4,"contact")
 	contact3.set("type","closed")
-	contact3.set("name",datenpunkt[:7] + "OExx" + datenpunkt[11:] + ".Wert")
+	contact3.set("name",datenpunkt[:7] + "OExx" + datenpunkt[11:] + "_Wert")
 
 	functionblock6 =ET.SubElement(row4, "functionblock")
 	functionblock6.set("position","top")
@@ -122,7 +122,7 @@ def create_BkSbKl_Network(klarterxtganz,datenpunkt,networks,
 
 	row5 = ET.SubElement(network, "row")
 
-	datenpunktbmwertkl = datenpunkt[:7] + "BMxx" + datenpunkt[11:] + ".Wert"
+	datenpunktbmwertkl = datenpunkt[:7] + "BMxx" + datenpunkt[11:] + "_Wert"
 	"""if klappe_art == "Auf":
 		datenpunktbmwertkl = datenpunkt[:7] + "BMxx" + datenpunkt[11:-3] + str(int(datenpunkt[-3:]) + 1).zfill(3)   + ".Wert"
 	elif klappe_art == "Zu":
@@ -163,7 +163,7 @@ def create_BkSbKl_Network(klarterxtganz,datenpunkt,networks,
 
 	contact5=ET.SubElement(row6,"contact")
 	contact5.set("type","open")
-	contact5.set("name",datenpunkt[:7] + "OExx" + datenpunkt[11:] + ".Wert")
+	contact5.set("name",datenpunkt[:7] + "OExx" + datenpunkt[11:] + "_Wert")
 
 	function1 =ET.SubElement(row6, "function")
 	function1.set("position","top")

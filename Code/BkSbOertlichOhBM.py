@@ -155,7 +155,7 @@ def create_BkSb_Oertlich_OhBM_Network(klarterxtganz,datenpunkt,networks,bm,rmv,
 
     contact3=ET.SubElement(row8, "contact")
     contact3.set("type", "open")
-    contact3.set("name", datenpunkt[:7] + "OExx" + datenpunkt[11:] + ".Wert")
+    contact3.set("name", datenpunkt[:7] + "OExx" + datenpunkt[11:] + "_Wert")
 
     function1 =ET.SubElement(row8, "function")
     function1.set("position","top")
@@ -229,7 +229,7 @@ def create_BkSb_Oertlich_OhBM_Network(klarterxtganz,datenpunkt,networks,bm,rmv,
     row11 = ET.SubElement(network, "row")
 
     if sm_almk == 1:
-        sm_almk_wert= datenpunkt[:7] + "SMxx" + datenpunkt[11:] + ".AlMk"
+        sm_almk_wert= datenpunkt[:7] + "SMxx" + datenpunkt[11:] + "_AlMk"
     
         contact5=ET.SubElement(row11, "contact")
         contact5.set("type", "open")

@@ -61,7 +61,7 @@ def create_BkSgSt_OhG_Network(klarterxtganz,datenpunkt,networks,
 	
 	if ist_wert == 1:
 		rmv_wert = datenpunkt[:7] + "GxxR" + datenpunkt[11:]
-		y_wert = datenpunkt[:7] + "Yxxx" + datenpunkt[11:] + ".Wert"
+		y_wert = datenpunkt[:7] + "Yxxx" + datenpunkt[11:] + "_Wert"
 	else:
 		rmv_wert= "FEHLT"
 

@@ -68,7 +68,7 @@ def create_BkSgSt_Oertlich_Network(klarterxtganz, datenpunkt, networks,
 	
 	if ist_wert == 1:
 		rmv_wert = datenpunkt[:7] + "GxxR" + datenpunkt[11:]
-		y_wert = datenpunkt[:7] + "Yxxx" + datenpunkt[11:] + ".Wert"
+		y_wert = datenpunkt[:7] + "Yxxx" + datenpunkt[11:] + "_Wert"
 	else:
 		rmv_wert = "FEHLT"
 		y_wert = "FEHLT"
@@ -172,7 +172,7 @@ def create_BkSgSt_Oertlich_Network(klarterxtganz, datenpunkt, networks,
 
 	contact1 = ET.SubElement(row6, "contact")
 	contact1.set("type", "open")
-	contact1.set("name",datenpunkt[:7] + "OExx" + datenpunkt[11:] +".Wert")
+	contact1.set("name",datenpunkt[:7] + "OExx" + datenpunkt[11:] +"_Wert")
 
 	function4=ET.SubElement(row6, "function")
 	function4.set("position","top")
@@ -198,7 +198,7 @@ def create_BkSgSt_Oertlich_Network(klarterxtganz, datenpunkt, networks,
 	
 	contact2 = ET.SubElement(row6, "contact")
 	contact2.set("type", "closed")
-	contact2.set("name",datenpunkt[:7] + "OExx" + datenpunkt[11:] + ".Wert")
+	contact2.set("name",datenpunkt[:7] + "OExx" + datenpunkt[11:] + "_Wert")
 	
 	functionblock8=ET.SubElement(row6, "functionblock")
 	functionblock8.set("position","top")
