@@ -15,7 +15,7 @@ class BurklimatNG:
 
         for _, row in df.iterrows():
             varname = row["Datenpunkte(14)"]
-            if "reserve" in str(varname).lower():
+            if str(varname).lower() in ["reserve","","nan"]:
                 continue
             self._var_based_on_HW_type(row, lines)
             self._var_based_on_burklimat_typ(row, lines)
@@ -33,11 +33,22 @@ class BurklimatNG:
             if self.rules_engine.conditions_fulfilled(method, datentyp, row, None):
 
                 for action in self.rules_engine.get_actions(method, datentyp):
-                    prefix = action["prefix"]
+                    prefix = action.get("prefix")
                     datatype = action["datatype"]
+                    VarText = row["Klartext(maximal 42 Zeichen)"]
+                    datentyp = row["Datentyp"]
                     name = row["Datenpunkte(14)"]
-                    lines.append(f"{prefix}{name} : {datatype};")
-                    return lines
+                    lines.append(f"{prefix}{name} : {datatype}; (*{VarText}*)")
+                    
+                    if (datentyp in ["BkAp"])  :
+                        lines.append(f"{name}_Wert : INT; (*{VarText}*)")
+                    elif (datentyp in ["BkAl"]):
+                        lines.append(f"{name}_AlMk : BOOL; (*{VarText}*)")
+                    elif (datentyp in ["BkBp"]):
+                        lines.append(f"{name}_Wert : BOOL; (*{VarText}*)")
+                        
+                    
+        return lines
       
     def _var_based_on_burklimat_typ(self, row, lines) -> str:
         """
