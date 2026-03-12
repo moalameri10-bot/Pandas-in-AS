@@ -37,6 +37,35 @@ class SoftwaredatenpunktErzeuger(ExcelDataFrame):
         self._set_anlagen_anzahl()
         self.logger.debug("Dataframe nach den ersten 7 Zeichen von Datenpunkt(14)")
 
+    def _build_IO_Map(self):
+        for idx, row in self.df.iterrows():
+           
+            # Zeilen mit leerem oder "nan" Datentyp überspringen
+            if str(row["Datentyp"]).strip() in ("nan", "","MUSS"):
+              continue
+
+            self.df.at[idx,"Hardware Merker"] = (
+                    row["Typ"]+ "_" +
+                    row["Datenpunkte(14)"]
+                    )
+            match row["Typ"]:
+                case "DI":
+                    io_hilfe=["IX","DigitalInput"]
+                case "DO":
+                    io_hilfe=["QX","DigitalOutput"]
+                case "AI"|"AT":
+                    io_hilfe=["IW","AnalogInput"]
+                case "AO":
+                    io_hilfe=["QW","AnalogOutput"]
+                case _:                                  # ← Fallback für unbekannte Typen
+                    print(f"Unbekannter Typ: {row['Typ']} in Zeile {row}")
+                    continue
+            self.df.at[idx, "IO-Map"] = ( # type: ignore
+                f'    {row["Typ"]}_{row["Datenpunkte(14)"]} AT %'
+                f'{io_hilfe[0]}."{row["Karte"]}-{row["Typ"]}{row["Modul-Nr."]}"'
+                f'.{io_hilfe[1]}{row["IO-Nr"]};\n'
+            )
+
     def _build_groups_based_on_data_points(self):
         """
         Erzeugt zusätzliche Zeilen gemäß Regeln aus JSON.
@@ -46,15 +75,16 @@ class SoftwaredatenpunktErzeuger(ExcelDataFrame):
         alle_neuen_zeilen = []
 
         gruppen = self.build_group_by(self.df["Datentyp"].astype(str))
-
+        
         self.logger.debug("Gruppierung anhand Datenpunkt fängt an")
         for datentyp, gruppe in gruppen:
             # Actions für den Datentyp holen (Liste von Dicts)
             actions = self.rules_engine.get_actions("build_group_based_datapoints", datentyp)
             if not actions:
-                continue
-
-            for idx, row in gruppe.iterrows():
+                    continue
+            
+            for idx, row in gruppe.iterrows():                   
+                
                 # Prüfen, ob die Zeile die Bedingungen erfüllt
                 if not self.rules_engine.conditions_fulfilled("build_group_based_datapoints", datentyp, row, self.dp_set):
                     continue
@@ -224,7 +254,8 @@ class SoftwaredatenpunktErzeuger(ExcelDataFrame):
         ausführt und das bearbeitete DataFrame zurückgibt.
         """
         self.build_referenz_dataframe(df_ref_path)
-        self.df["Datenpunkte(14)"] = self.df["Datenpunkte(14)"].astype(str)           
+        self.df["Datenpunkte(14)"] = self.df["Datenpunkte(14)"].astype(str) 
+        self._build_IO_Map()          
         self._build_groups_based_on_data_points()
         self._build_allgemeine_daten(df_allgemein_path)
         self._build_sammelstoerungen()
