@@ -35,21 +35,10 @@ class IODateien:
         # Erste Zeile überspringen
         df_valid = df_valid.iloc[1:]
 
-        # Monitor-Text max 42 Zeichen
-        df_valid["text_monitor"] = (
-            df_valid["Karte"] + "-" + df_valid["Typ"] + df_valid["IO-Nr"]
-        ).str[:MAX_LEN]
-
         # Mapping-Text
         df_valid["text_mapping"] = (
             df_valid["Karte"] + "-" + df_valid["Typ"] + df_valid["Modul-Nr."]
         )
-
-        # Lines Monitor
-        lines_monitor = [
-            f'    strcpy(IOMonitor[{i+1}].Name, "Baugr. {text}");\n'
-            for i, text in enumerate(df_valid["text_monitor"])
-        ]
 
         # Lines Mapping1
         lines_mapping1 = [
@@ -63,9 +52,12 @@ class IODateien:
 
         zaehler = 1
         lines_mapping2 = []
-
+        lines_monitor=[]
         for _, row in df_valid.iterrows():
             if row["new_module"]:
+                lines_monitor.append(
+                    f'    strcpy(IOMonitor[{zaehler}].Name, "Baugr. {row["Karte"]}-{row["Typ"]}{row["Modul-Nr."]}");\n'
+                )
                 lines_mapping2.append(
                     f'    ::IOMON:IOMonitor[{zaehler}].PortState AT %IX."{row.text_mapping}".ModuleOk;\n'
                 )
