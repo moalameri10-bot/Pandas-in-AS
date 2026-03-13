@@ -73,6 +73,9 @@ class BurklimatNG:
                     }
                     template = action["template"].format(**values)                       
                     lines.append(template)
+                    if "STOE" in str(values.get("VarName", "")):
+                        lines.append(f'M_{values.get("VarName")}')
+                        
         return lines
                     
     def build_ng_datei(self, df, output_path):
