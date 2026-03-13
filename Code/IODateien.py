@@ -34,10 +34,13 @@ class IODateien:
 
         # Erste Zeile überspringen
         df_valid = df_valid.iloc[1:]
-
+        
+        mask2 = (~df["Karte"].isin(["0", "nan", ""]))
+        df_valid_2 =df[mask2].copy()
+        
         # Mapping-Text
-        df_valid["text_mapping"] = (
-            df_valid["Karte"] + "-" + df_valid["Typ"] + df_valid["Modul-Nr."]
+        df_valid_2["text_mapping"] = (
+            df_valid_2["Karte"] + "-" + df_valid_2["Typ"] + df_valid_2["Modul-Nr."]
         )
 
         # Lines Mapping1
@@ -47,16 +50,16 @@ class IODateien:
         ]
 
         # Lines Mapping2: nur wenn Modul sich ändert
-        df_valid["prev_mod"] = df_valid["Modul-Nr."].shift(1)
-        df_valid["new_module"] = df_valid["Modul-Nr."] != df_valid["prev_mod"]
+        df_valid_2["prev_mod"] = df_valid_2["Modul-Nr."].shift(1)
+        df_valid_2["new_module"] = df_valid_2["Modul-Nr."] != df_valid_2["prev_mod"]
 
         zaehler = 1
         lines_mapping2 = []
         lines_monitor=[]
-        for _, row in df_valid.iterrows():
+        for _, row in df_valid_2.iterrows():
             if row["new_module"]:
                 lines_monitor.append(
-                    f'    strcpy(IOMonitor[{zaehler}].Name, "Baugr. {row["Karte"]}-{row["Typ"]}{row["Modul-Nr."]}");\n'
+                    f'    strcpy(IOMonitor[{zaehler}].Name, "Baugr. {row.text_mapping});\n'
                 )
                 lines_mapping2.append(
                     f'    ::IOMON:IOMonitor[{zaehler}].PortState AT %IX."{row.text_mapping}".ModuleOk;\n'
