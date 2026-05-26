@@ -19,3 +19,6 @@ venv/
 
 # Inhalt von SPS_Import_Dateien
 *SPS_Import_Dateien/
+
+#Var_EPLAN
+*Datenpunktliste_von_Programmierung/
