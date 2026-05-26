@@ -59,9 +59,13 @@
     ],
     "actions": [
       {
-        "set": { "rmv": 1 },
+        "set": { "rmv": 1 }
+      }
+    ],
+    "else_actions": [
+      {
         "modify_datentyp": {
-          "BkSb": "BkSbOhRMV"
+           "BkSb": "BkSbOhRMV"
         }
       }
     ]
@@ -73,7 +77,12 @@
     ],
     "actions": [
       {
-        "set": { "ist_wert": 1 },
+        "set": { "ist_wert": 1 }
+        
+      }
+    ],
+    "else_actions": [
+      {
         "modify_datentyp": {
           "BkSgSt": "BkSgStOhG"
         }
@@ -88,6 +97,18 @@
     "actions": [
       {
         "set": { "sm_almk": 1 }
+      }
+    ]
+  },
+  "Drahtbruch": {
+    "conditions": [
+      "lambda row, datapoint_set: (str(row['Datenpunkte(14)'])[:7] + 'DBxx' + str(row['Datenpunkte(14)'])[11:]) in datapoint_set"
+    ],
+    "else_actions": [
+      {
+        "modify_datentyp": {
+          "BkAp": "BkApOhDB"
+        }
       }
     ]
   }

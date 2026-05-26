@@ -31,7 +31,7 @@
 
   "DO": {
     "conditions": [
-      "lambda row: row['Typ'] == 'DO'"
+      "lambda row: row['Typ'] == 'DO' and not any(x in str(row['Datentyp']) for x in ['BkSb', 'BkSgQs'])"
     ],
     "actions": [
       {"prefix": "DO_", "datatype": "BOOL"}

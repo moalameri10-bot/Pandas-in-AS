@@ -194,7 +194,7 @@ class SoftwaredatenpunktErzeuger(ExcelDataFrame):
 
         # ---------------- Allgemeine Liste vorbereiten ----------------
         # Erste Zeile ignorieren
-        df_allg_data = df_allgemein.iloc[1:].reset_index(drop=True)
+        df_allg_data = df_allgemein.iloc[0:].reset_index(drop=True)
 
         # Werk / SPS / Geb befüllen
         df_allg_data["Werk"] = werk

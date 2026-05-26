@@ -39,7 +39,7 @@
         "Datentyp": "BkZl",
         
         "Einheit": "Std",
-        "Komma-position": 0,
+        "Komma-position": "0",
         "columns": [
           "Datenpunkte(14)",
           "Klartext(maximal 42 Zeichen)",

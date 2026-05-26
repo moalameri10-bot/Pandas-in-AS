@@ -219,7 +219,7 @@ class ExcelDataFrame:
             lengths = lengths.clip(upper=max_length)
 
         # In Zielspalte ab start_row eintragen
-        self.df.loc[start_row:, target_column] = lengths[start_row:]
+        self.df.loc[start_row:, target_column] = lengths[start_row:].astype(str)
         self.logger.debug("länge der column wurden berechnet")
     
     def recognize_first_occurrence(self, column: str,

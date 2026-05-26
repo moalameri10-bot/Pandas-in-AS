@@ -1,25 +1,25 @@
 [
   {
     "keywords": ["pumpe"],
-    "elfz": "CONST_RMV_Pumpe",
+    "lfz": "CONST_RMV_Pumpe",
     "rmv": "CONST_RMV_Pumpe"
   },
   {
     "keywords": ["klp", "klappe", "bsk"],
     "sub_keywords": ["auf", "zu"],
-    "elfz_sub": "CONST_Lfz_KlappeAufZu",
+    "lfz_sub": "CONST_Lfz_KlappeAufZu",
     "rmv_sub": "CONST_Lfz_KlappeAufZu",
-    "elfz": "CONST_Lfz_Klappe",
+    "lfz": "CONST_Lfz_Klappe",
     "rmv": "CONST_Lfz_Klappe"
   },
   {
     "keywords": ["ventilator", "luefter"],
-    "elfz": "CONST_Lfz_Luefter",
+    "lfz": "CONST_Lfz_Luefter",
     "rmv": "CONST_RMV_Luefter"
   },
   {
     "keywords": ["ventil"],
-    "elfz": "CONST_Lfz_Ventil",
+    "lfz": "CONST_Lfz_Ventil",
     "rmv": "CONST_Lfz_Ventil"
   }
 ]

@@ -87,11 +87,11 @@ class BundRArgumente(ExcelDataFrame):
             signal_art_typ = 3
 
         # Sonderregel: BkAp mit 0‑10/0‑20 und definiertem swmin → OhDB
-        if signal_art_typ in (1, 2) and datentyp == "BkAp":
-            datentyp = "BkApOhDB"
+        #if signal_art_typ in (1, 2) and datentyp == "BkAp":
+        #    datentyp = "BkApOhDB"
 
         self.current_args["signal_art_typ"] = signal_art_typ
-        return datentyp
+        #return datentyp
 
     def _build_block_comment(self, current_datentyp, zeile, klartext):
         """
@@ -125,10 +125,10 @@ class BundRArgumente(ExcelDataFrame):
                 if "sub_keywords" in rule and any(
                         normalize(k) in klartext_clean for k in rule["sub_keywords"]
                     ):
-                    self.current_args["constantelfz"] = rule["elfz_sub"]
+                    self.current_args["constantelfz"] = rule["lfz_sub"]
                     self.current_args["constantermv"] = rule["rmv_sub"]
                 else:
-                    self.current_args["constantelfz"] = rule["elfz"]
+                    self.current_args["constantelfz"] = rule["lfz"]
                     self.current_args["constantermv"] = rule["rmv"]
                 break
 
@@ -190,11 +190,10 @@ class BundRArgumente(ExcelDataFrame):
         Die Rückgabe wird in BundRLD erneut ausgewertet.
         """
         self._prepare_sollwerte(zeile)
-        datentyp = self._specify_signal_type(current_datentyp, zeile)
-        datentyp_return = datentyp if datentyp == current_datentyp else current_datentyp
+        self._specify_signal_type(current_datentyp, zeile)
         self._build_block_comment(current_datentyp, zeile, klartext)
         self._build_rmv_und_lfz(klartext)
         self._build_typ_flag(zeile)
-        datentyp1 = self._check_specific_type(current_datentyp, zeile, dp_set)
-        datentyp_return = datentyp1 if datentyp1 == current_datentyp else current_datentyp
+        datentyp = self._check_specific_type(current_datentyp, zeile, dp_set)
+        datentyp_return = datentyp if datentyp == current_datentyp else current_datentyp
         return datentyp_return
