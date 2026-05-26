@@ -31,29 +31,12 @@
 
   "DO": {
     "conditions": [
-      "lambda row: row['Typ'] == 'DO' and not any(x in str(row['Datentyp']) for x in ['BkSb', 'BkSgQs'])"
+      "lambda row: row['Typ'] == 'DO'"
     ],
     "actions": [
-      {"prefix": "DO_", "datatype": "BOOL"}
-    ]
-  },
-
-  "DO_BkSb": {
-    "conditions": [
-      "lambda row: row['Typ'] == 'DO' and 'BkSb' in str(row['Datentyp'])"
-    ],
-    "actions": [
-      {"prefix": "M_", "datatype": "BOOL"},
-      {"prefix": "DO_", "datatype": "BOOL"}
-    ]
-  },
-
-  "DO_BkSgQs": {
-    "conditions": [
-      "lambda row: row['Typ'] == 'DO' and 'BkSgQs' in str(row['Datentyp'])"
-    ],
-    "actions": [
-      {"prefix": "M_", "datatype": "INT"}
+      {"prefix": "DO_", "datatype": "BOOL"},
+      {"prefix": "M_", "datatype": "BOOL"}
     ]
   }
+
 }
