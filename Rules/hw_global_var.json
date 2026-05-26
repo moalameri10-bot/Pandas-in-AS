@@ -43,7 +43,8 @@
       "lambda row: row['Typ'] == 'DO' and 'BkSb' in str(row['Datentyp'])"
     ],
     "actions": [
-      {"prefix": "M_", "datatype": "BOOL"}
+      {"prefix": "M_", "datatype": "BOOL"},
+      {"prefix": "DO_", "datatype": "BOOL"}
     ]
   },
 
