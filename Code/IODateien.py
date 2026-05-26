@@ -29,13 +29,13 @@ class IODateien:
         df = df.fillna("").astype(str).apply(lambda x: x.str.strip())
 
         # Filter: nur gültige Karten und IO-Maps
-        mask = (~df["Karte"].isin(["0", "nan", ""])) & (~df["IO-Map"].isin(["0", "nan", ""]) & (~df["Datenpunkte(14)"].isin(["Reserve","nan",""])))
+        mask = (~df["Karte"].isin(["0", "nan", ""])) & (~df["IO-Map"].isin(["0", "nan", ""]) & (~df["Datenpunkte(14)"].isin(["Reserve","nan","","MUSS"])))
         df_valid = df[mask].copy()
 
         # Erste Zeile überspringen
         df_valid = df_valid.iloc[1:]
         
-        mask2 = (~df["Karte"].isin(["0", "nan", ""]))
+        mask2 = (~df["Karte"].isin(["0", "nan", "","MUSS","muss"]))
         df_valid_2 =df[mask2].copy()
         
         # Mapping-Text
@@ -59,7 +59,7 @@ class IODateien:
         for _, row in df_valid_2.iterrows():
             if row["new_module"]:
                 lines_monitor.append(
-                    f'    strcpy(IOMonitor[{zaehler}].Name, "Baugr. {row.text_mapping});\n'
+                    f'    strcpy(IOMonitor[{zaehler}].Name, "Baugr. {row.text_mapping}");\n'
                 )
                 lines_mapping2.append(
                     f'    ::IOMON:IOMonitor[{zaehler}].PortState AT %IX."{row.text_mapping}".ModuleOk;\n'
