@@ -37,6 +37,14 @@
       {"prefix": "DO_", "datatype": "BOOL"},
       {"prefix": "M_", "datatype": "BOOL"}
     ]
-  }
+  },
 
+  "SS": {
+    "conditions": [
+      "lambda row: 'Sammelstoermeldung' in row['Klartext(maximal 42 Zeichen)'] "
+    ],
+    "actions": [
+      {"prefix": "M_", "datatype": "BOOL"}
+    ]
+  }
 }
