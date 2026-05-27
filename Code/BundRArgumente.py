@@ -152,7 +152,7 @@ class BundRArgumente(ExcelDataFrame):
 
         if typ != self.typ:
             self.typ_counter[typ] = self.typ_counter.get(typ, 0) + 1
-            typ_flag = f"{typ}_flag {self.typ_counter[typ]}"
+            typ_flag = f"{typ}_flag_{self.typ_counter[typ]}"
         else:
             typ_flag = ""
        
