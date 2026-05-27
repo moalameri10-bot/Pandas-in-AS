@@ -20,8 +20,10 @@ class BundRArgumente(ExcelDataFrame):
         self.current_args = {}
         # Zähler zur Ermittlung des Rack‑Flags
         self.typ_counter = {}
+        self.counter_reset = [None]    # Wert, bei dessen Änderung die Zähler zurückgesetzt werden
         # zuletzt verarbeiteter IO‑Typ
         self.typ = None
+
 
     def _prepare_sollwerte(self, zeile):
         """
@@ -139,12 +141,22 @@ class BundRArgumente(ExcelDataFrame):
         inkrementiert, um z.B. `AI_Rack1`, `DO_Rack2` zu liefern.
         """
         typ = str(zeile["Typ"])
+        counter_reset = str(zeile['Datenpunkte(14)'])[:7]  # z.B. "Anlage1" aus "Anlage1_DP1"
+
+        if counter_reset not in self.counter_reset:
+           self.counter_reset.append(counter_reset)
+           self.typ = None 
+           for key in self.typ_counter.keys():
+                self.typ_counter[key] = 0 
+            
+
         if typ != self.typ:
             self.typ_counter[typ] = self.typ_counter.get(typ, 0) + 1
-            typ_flag = f"{typ}_Rack{self.typ_counter[typ]}"
+            typ_flag = f"{typ}_flag {self.typ_counter[typ]}"
         else:
             typ_flag = ""
-
+       
+        
         self.typ = typ
         self.current_args["typ_flag"] = typ_flag
         return typ_flag
