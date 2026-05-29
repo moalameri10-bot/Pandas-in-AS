@@ -1,3 +1,4 @@
+import os
 from pathlib import Path
 from JsonRules import JsonRules
 
@@ -6,12 +7,15 @@ class BurklimatNG:
     Generiert NG‑Variablen anhand eines Regelwerks und eines DataFrames.
     """
 
-    def __init__(self, rulepath):
+    def __init__(self, rulepath,global_var):
         self.rules_engine = JsonRules(rulepath)
+        self.datei_path = os.path.join(global_var, "Global.VAR")
     
     def var_global(self, df) -> str:
         """Erzeugt den kompletten VAR‑Abschnitt aus dem DataFrame."""
-        lines = []
+        with open(self.datei_path, "r", encoding="utf-8") as f:
+            lines = f.readlines()
+        lines .append("VAR")
 
         for _, row in df.iterrows():
             varname = row["Datenpunkte(14)"]
@@ -19,6 +23,8 @@ class BurklimatNG:
                 continue
             self._var_based_on_HW_type(row, lines)
             self._var_based_on_burklimat_typ(row, lines)
+        lines.append("END_VAR")
+
         return "\n".join(lines)
     
     def _var_based_on_HW_type(self, row, lines) -> str:
