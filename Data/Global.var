@@ -1,0 +1,36 @@
+VAR (*Allgemeine Variablen*)
+	VisUstStat : {REDUND_UNREPLICABLE} ARRAY[0..7] OF BOOL;
+	UST_Status : BkStat := (Klartext:='UST Status');
+	MINUTENTAKT : BOOL; (*Takt 1 Minute*)
+	SEKUNDENTAKT : BOOL; (*Takt 1 Sekunde*)
+	SAMMELSTOERUNG : BOOL; (*Sammelmerker fuer Stoermeldeanzeige*)
+	QUITTIERUNG : BOOL;
+	LAMPENTEST : BOOL; (*Lampentest*)
+	ZyklEin_Pu : ZyklEin; (*Zyklischer Blockierschutz Pumpen*)
+	ModuleFailurePresent : BOOL;
+	ModbusUMGData : ARRAY[0..99] OF INT;
+	KopplungModbus : BOOL; (*Kopplungssstoerung Modbus*)
+	TON_KopplungModbus : TON;
+	WINTERBETRIEB : BOOL; (*Freigabe Winterbetrieb*)
+	int_StatusBatterie : USINT; (*CPU Batterie*)
+	int_TempCpu : INT; (*UST0402 CPU Temp*)
+
+END_VAR
+
+VAR CONSTANT
+	FBR_Widerstand : UINT := 65535;
+	CONST_Lfz_Luefter : UINT := 0; (*Verzoegerung fuer Laufzeitfehler Luefter -> aktuell 0 da keine Lfz �berwachung m�glich*)
+	CONST_RMV_Luefter : UINT := 300; (*Verzoegerung fuer Laufzeitfehler Luefter*)
+	CONST_RMV_Pumpe : UINT := 300; (*Verzoegerung fuer Laufzeitfehler Pumpe*)
+	CONST_Lfz_Ventil : UINT := 1200; (*Verzoegerung fuer Laufzeitfehler Ventil*)
+	CONST_Lfz_Klappe : UINT := 1800; (*Verzoegerung fuer Laufzeitfehler Klappe*)
+	CONST_Lfz_KlappeAufZu : UINT := 1800; (*Verzoegerung fuer Laufzeitfehler Klappe*)
+	CONST_AI_Typ_0 : USINT := 0; (*AINorm Typ PT100*)
+	CONST_AI_Typ_1 : USINT := 1; (*AINorm Typ 0..10V/0..20mA - 0..1000*)
+	CONST_AI_Typ_2 : USINT := 2; (*AINorm Typ 0..10V/0..20mA - min..max*)
+	CONST_AI_Typ_3 : USINT := 3; (*AINorm Typ 2..10V/4..20mA - min..max*)
+	CONST_AO_Typ_0 : USINT := 0; (*AONorm Typ 0..10V/0..20mA*)
+	CONST_AO_Typ_1 : USINT := 1; (*AONorm Typ 2..10V/4..20mA - 0V/0mA*)
+	CONST_AO_Typ_2 : USINT := 2; (*AONorm Typ 2..10V/4..20mA - 2V/4mA*)
+END_VAR
+

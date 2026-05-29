@@ -19,7 +19,7 @@
   "IO": ["import_dir", "IO_folder"],
   "IOMonitoring_output": ["IO","IOMonitoring.txt"],
   "IOMapping_output": ["IO","IOMapping.txt"],
-  "BurklimatNG_output": ["IO", "BurklimatNG.txt"],
+  "BurklimatNG_output": ["IO", "Global.var"],
   "anlagen_ordner": ["hardware_dir", "gruppen_name_safe"],
   "ld_path": ["anlagen_ordner", "Cyclic.ld"],
   "IEC_path": ["data_dir","IEC.prg"],
