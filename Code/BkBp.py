@@ -34,9 +34,9 @@ def create_BkBp_Network(klarterxtganz,datenpunkt,networks,typ_flag):
     output1=ET.SubElement(functionblock2,"output")
     output1.set("name","Wert")
     
-    analog=ET.SubElement(row2,"analog")
-    analog.set("type","output")
-    analog.set("name",datenpunkt+"_Wert")
+    coil=ET.SubElement(row2,"coil")
+    coil.set("type","output")
+    coil.set("name",datenpunkt+"_Wert")
 
     row3 = ET.SubElement(network, "row")
 	

@@ -52,9 +52,9 @@ def create_BkAl_Network(klarterxtganz,datenpunkt,networks,typ_flag):
 	output2=ET.SubElement(functionblock3,"output")
 	output2.set("name","AlMk")
 
-	analog=ET.SubElement(row3,"analog")
-	analog.set("type","output")
-	analog.set("name",datenpunkt+"_AlMk")
+	coil=ET.SubElement(row3,"coil")
+	coil.set("type","output")
+	coil.set("name",datenpunkt+"_AlMk")
 	
 	
 	row4 = ET.SubElement(network, "row")
