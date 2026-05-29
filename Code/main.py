@@ -41,7 +41,7 @@ def main():
     iodateien.build_mapping(df.df,pf_dict.get("IOMapping_output"))
     
     #globale Variable-Datei erstellen 
-    gl_var = BurklimatNG(pf_dict.get("rulepath"))
+    gl_var = BurklimatNG(pf_dict.get("rulepath"),pf_dict.get("data_dir"))
     gl_var.build_ng_datei(df.df,pf_dict.get("BurklimatNG_output"))
 
     # Sast Objekt erstellen für SAST.var und SASTCyclic.st
