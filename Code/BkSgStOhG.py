@@ -69,7 +69,7 @@ def create_BkSgSt_OhG_Network(klarterxtganz,datenpunkt,networks,
 	analog3.set("type","input")
 	analog3.set("name",datenpunkt+".Y")
 	
-	functionblock3=ET.SubElement(row3, "function")
+	functionblock3=ET.SubElement(row3, "functionblock")
 	functionblock3.set("position","middle")
 	functionblock3.set("type","BkSgSt")
 	
