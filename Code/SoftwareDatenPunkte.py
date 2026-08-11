@@ -241,7 +241,7 @@ class SoftwaredatenpunktErzeuger(ExcelDataFrame):
             start_row=2
         )
 
-        self.sort_ascending(
+        self.df= self.sort_ascending(
             by = ["Rack", "Modul-Nr.", "IO-Nr", "Anschluß"],
             df= self.df,
             keep_first_rows=1
@@ -259,9 +259,10 @@ class SoftwaredatenpunktErzeuger(ExcelDataFrame):
         self._build_groups_based_on_data_points()
         self._build_allgemeine_daten(df_allgemein_path)
         self._build_sammelstoerungen()
-        self._set_group()
+        self.df= self._prepare_dataframe(self.df)
         self._finalize_dataframe()
-        self._prepare_dataframe(self.df)
+        self.dp_set = set(self.df["Datenpunkte(14)"].astype(str))
+        self._set_group()
         self.logger.info("DF mit SW erstellt")
         return self.df
     

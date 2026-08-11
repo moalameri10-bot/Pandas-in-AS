@@ -103,7 +103,7 @@ class BundRArgumente(ExcelDataFrame):
         angehängt.
         """
         if current_datentyp == "BkZl":
-            klarterxtganz = klartext
+            self.current_args["klarterxtganz"] = str(klartext)
         else:
             io_typ = zeile["Typ"]
             modul_nr = zeile["Modul-Nr."]
@@ -170,7 +170,7 @@ class BundRArgumente(ExcelDataFrame):
         """
         method = "ueberpruefung_spezifische_typ"
         rules = self.rules_engine.get_rules_from_json(method)
-
+        resolved_datentyp = current_datentyp
         for regelname in rules:
             cfg = self.rules_engine.get_configuration(method, regelname)
             if not cfg:
@@ -189,10 +189,11 @@ class BundRArgumente(ExcelDataFrame):
                     self.current_args.update(action["set"])
                 # Datentyp anpassen
                 if "modify_datentyp" in action:
-                    current = current_datentyp
-                    if current in action["modify_datentyp"]:
-                        return action["modify_datentyp"][current]
-
+                    type_mapping = action["modify_datentyp"]
+                    if resolved_datentyp in type_mapping:
+                       resolved_datentyp = type_mapping[resolved_datentyp]
+        return resolved_datentyp
+        
     def build_arguments(self, zeile, current_datentyp, klartext, dp_set) -> str:
         """
         Zentrale Pipeline: führt alle vorbereitenden Schritte aus und
@@ -206,6 +207,4 @@ class BundRArgumente(ExcelDataFrame):
         self._build_block_comment(current_datentyp, zeile, klartext)
         self._build_rmv_und_lfz(klartext)
         self._build_typ_flag(zeile)
-        datentyp = self._check_specific_type(current_datentyp, zeile, dp_set)
-        datentyp_return = datentyp if datentyp == current_datentyp else current_datentyp
-        return datentyp_return
+        return self._check_specific_type(current_datentyp, zeile, dp_set)
