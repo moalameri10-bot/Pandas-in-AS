@@ -18,7 +18,7 @@ class BurklimatNG:
         lines .append("VAR")
 
         for _, row in df.iterrows():
-            varname = str(row["Datenpunkte(14)"])
+            varname = row["Datenpunkte(14)"]
             if str(varname).lower() in ["reserve","","nan"]:
                 continue
             self._var_based_on_HW_type(row, lines)
@@ -27,15 +27,6 @@ class BurklimatNG:
 
         return "\n".join(lines)
     
-    @staticmethod
-    def _append_unique_declaration(lines, declaration):
-        variable_name = declaration.split(":", 1)[0].strip()
-        if not any(
-                line.split(":", 1)[0].strip() == variable_name
-                for line in lines if ":" in line
-        ):
-            lines.append(declaration)
-
     def _var_based_on_HW_type(self, row, lines) -> str:
         """
         Fügt Deklarationen basierend auf der Hardware‑Kategorie hinzu.
@@ -57,12 +48,10 @@ class BurklimatNG:
                     VarText = row["Klartext(maximal 42 Zeichen)"]
                     datentyp = row["Datentyp"]
                     name = row["Datenpunkte(14)"]
-                    if prefix or suffix:
-                        declaration = (
-                            f"{prefix or ''}{name}{suffix or ''} : {datatype}; "
-                            f"(*{VarText}*)"
-                        )
-                        self._append_unique_declaration(lines, declaration)
+                    if prefix:
+                        lines.append(f"{prefix}{name} : {datatype}; (*{VarText}*)")
+                    elif suffix:
+                        lines.append(f"{name}{suffix} : {datatype}; (*{VarText}*)")
                     
                         
                     

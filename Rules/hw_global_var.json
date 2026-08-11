@@ -20,21 +20,13 @@
     ]
   },
 
-  "DI_BkAl": {
+  "DI": {
     "conditions": [
-      "lambda row: row['Typ'] == 'DI' and row['Datentyp'] == 'BkAl'"
+      "lambda row: row['Typ'] == 'DI'"
     ],
     "actions": [
-      {"prefix": "DI_", "suffix": "_ALMK", "datatype": "BOOL"}
-    ]
-  },
-
-  "DI_BkBp": {
-    "conditions": [
-      "lambda row: row['Typ'] == 'DI' and row['Datentyp'] == 'BkBp'"
-    ],
-    "actions": [
-      {"prefix": "DI_", "suffix": "_Wert", "datatype": "BOOL"}
+      {"prefix": "DI_", "datatype": "BOOL"},
+      {"suffix": "_AlMk", "datatype": "BOOL"}
     ]
   },
 
