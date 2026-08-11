@@ -157,6 +157,7 @@ class ExcelDataFrame:
                 # Alles sortieren
                 df = df_sort.sort_values(by=by).reset_index(drop=True)
             self.logger.debug(f"die Spalte {by} wurde sortiert")
+            return df
         except Exception:
             self.logger.exception("Fehler beim sortieren")
             raise

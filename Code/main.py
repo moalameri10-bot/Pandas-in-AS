@@ -57,7 +57,7 @@ def main():
         
         # df gruppennamen setzen
         gruppen_name_safe=df.build_groups(name)      
-        
+        gruppe = df.gruppe
         # Package- und Network-Baum erweitern 
         package.set_objekt_element(gruppen_name_safe)
         network.set_networks()
