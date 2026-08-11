@@ -17,7 +17,7 @@ from NetzWerke import NetworkType
 RULES_DIR = PROJECT_DIR / "Rules"
 
 
-def row(datapoint):
+def row(datapoint, signal_art="0-10V"):
     return pd.Series({
         "Datenpunkte(14)": datapoint,
         "Datentyp": "BkSgSt",
@@ -29,7 +29,7 @@ def row(datapoint):
         "AP/SWmin": "0",
         "AP/SWmax": "100",
         "Komma-position": "0",
-        "Signal-art": "0-10V",
+        "Signal-art": signal_art,
     })
 
 
@@ -78,6 +78,31 @@ class BkSgStGroupScopeTest(unittest.TestCase):
         self.assertEqual(NetworkType.BKSGST_OHG, bund.datentyp)
         self.assertEqual(0, bund.current_args["ist_wert"])
         bund.registry.execute.assert_called_once()
+
+    def test_signal_type_is_independent_of_plant_order(self):
+        plants = [
+            ("DHK0001Gxxx050", "2 - 10 V", 3),
+            ("LWP0001Gxxx070", "0-10V", 1),
+        ]
+
+        for ordered_plants in (plants, list(reversed(plants))):
+            arguments = BundRArgumente(str(RULES_DIR))
+            actual = []
+            for datapoint, signal_art, expected_signal_type in ordered_plants:
+                resolved = arguments.build_arguments(
+                    row(datapoint, signal_art),
+                    "BkSgSt",
+                    "Sollwert",
+                    {datapoint},
+                )
+                actual.append(
+                    (resolved, arguments.current_args["signal_art_typ"])
+                )
+
+            self.assertEqual(
+                [("BkSgStOhG", item[2]) for item in ordered_plants],
+                actual,
+            )
 
 
 if __name__ == "__main__":

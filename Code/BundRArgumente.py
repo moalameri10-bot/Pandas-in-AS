@@ -80,12 +80,12 @@ class BundRArgumente(ExcelDataFrame):
 
         if  re.search(r"\bPT\s*-?\s*1000?\b", str(signal_text), re.IGNORECASE):
             signal_art_typ = 0
-        elif re.search(r"\b0\s*[-–—]\s*(?:10|20)\b", str(signal_text)):
+        elif re.search(r"\b0\s*[-–—]\s*(?:10|20)(?!\d)", str(signal_text)):
             if self.check_if_empty(swmin) or str(swmin).strip().lower() in ["", "0", "nan"]:
                 signal_art_typ = 1
             else:
                 signal_art_typ = 2
-        elif re.search(r"\b(?:2\s*[-–—]\s*10|4\s*[-–—]\s*20)\b", str(signal_text)):
+        elif re.search(r"\b(?:2\s*[-–—]\s*10|4\s*[-–—]\s*20)(?!\d)", str(signal_text)):
             signal_art_typ = 3
 
         # Sonderregel: BkAp mit 0‑10/0‑20 und definiertem swmin → OhDB
