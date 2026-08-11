@@ -40,6 +40,19 @@
     ]
   },
 
+  "SB_BM_Wert": {
+    "conditions": [
+      "lambda row, datapoint_set: str(row['Datenpunkte(14)'])[7:9] == 'SB' and (str(row['Datenpunkte(14)'])[:7] + 'BM' + str(row['Datenpunkte(14)'])[9:]) in datapoint_set"
+    ],
+    "actions": [
+      {
+        "replace": {"start": 7, "end": 9, "value": "BM"},
+        "suffix": "_Wert",
+        "datatype": "BOOL"
+      }
+    ]
+  },
+
   "SS": {
     "conditions": [
       "lambda row: 'Sammelstoermeldung' in row['Klartext(maximal 42 Zeichen)'] "
