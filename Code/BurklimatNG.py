@@ -37,21 +37,22 @@ class BurklimatNG:
         for datentyp in rules_HW_type:
 
             if self.rules_engine.conditions_fulfilled(method, datentyp, row, None):
-
+                """if (datentyp in ["BkAp"])  :
+                                        lines.append(f"{name}_Wert : INT; (*{VarText}*)")
+                elif (datentyp in ["BkAl"]):
+                                        lines.append(f"{name}_AlMk : BOOL; (*{VarText}*)")"""
                 for action in self.rules_engine.get_actions(method, datentyp):
                     prefix = action.get("prefix")
+                    suffix = action.get("suffix")
                     datatype = action["datatype"]
                     VarText = row["Klartext(maximal 42 Zeichen)"]
                     datentyp = row["Datentyp"]
                     name = row["Datenpunkte(14)"]
-                    lines.append(f"{prefix}{name} : {datatype}; (*{VarText}*)")
+                    if prefix:
+                        lines.append(f"{prefix}{name} : {datatype}; (*{VarText}*)")
+                    elif suffix:
+                        lines.append(f"{name}{suffix} : {datatype}; (*{VarText}*)")
                     
-                    if (datentyp in ["BkAp"])  :
-                        lines.append(f"{name}_Wert : INT; (*{VarText}*)")
-                    elif (datentyp in ["BkAl"]):
-                        lines.append(f"{name}_AlMk : BOOL; (*{VarText}*)")
-                    elif (datentyp in ["BkBp"]):
-                        lines.append(f"{name}_Wert : BOOL; (*{VarText}*)")
                         
                     
         return lines

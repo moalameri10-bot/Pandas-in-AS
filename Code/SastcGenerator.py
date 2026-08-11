@@ -50,7 +50,7 @@ class SastcGenerator:
     def set_st_lines_5(self, datenpunkt):
         sammel = self._build_sammel(datenpunkt)
         if "NSx" in datenpunkt:
-            self.st_templates["st_lines_5"].append(sammel+ " :=")
+            self.st_templates["st_lines_5"].insert(0,sammel+ " :=")
 
         else:
             if self.zaehler == self.anzahl_anlagen:
