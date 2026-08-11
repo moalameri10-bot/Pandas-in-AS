@@ -50,7 +50,7 @@ class SastcGenerator:
     def set_st_lines_5(self, datenpunkt):
         sammel = self._build_sammel(datenpunkt)
         if "NSx" in datenpunkt:
-            self.st_templates["st_lines_5"].insert(0,sammel+ " :=")
+            self.st_templates["st_lines_5"].insert(1,sammel+ " :=")
 
         else:
             if self.zaehler == self.anzahl_anlagen:
@@ -105,7 +105,6 @@ class SastcGenerator:
         """Erstellt den kompletten ST‑Programmtext aus den gespeicherten
         Template‑Blöcken."""
         header_text = self._block_to_string(self.st_templates["st_header"]).rstrip()
-        self.st_templates["st_lines_5"].append("*)")
         blocks = [self.st_templates["st_lines"], self.st_templates["st_lines_1"], self.st_templates["st_lines_2"], self.st_templates["st_content"],
                    self.st_templates["st_lines_4"], self.st_templates["st_lines_5"]]
 

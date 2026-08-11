@@ -1,6 +1,6 @@
 from ExcelDataFrame import ExcelDataFrame
 from JsonRules import JsonRules
-
+import re
 class BundRArgumente(ExcelDataFrame):
     """
     Hilfsklasse zur Berechnung und Zusammenstellung der Argumente,
@@ -72,27 +72,27 @@ class BundRArgumente(ExcelDataFrame):
         signal_text = zeile["Signal-art"]
         swmin = self.current_args["swmin"]
 
-        signal_art_typ = None
+        signal_art_typ = 0
         if self.check_if_empty(signal_text):
             signal_text = ""
         else:
             signal_text = str(signal_text)
 
-        if "PT100" in signal_text:
+        if  re.search(r"\bPT\s*-?\s*1000?\b", str(signal_text), re.IGNORECASE):
             signal_art_typ = 0
-        elif "0 - 10" in signal_text or "0 - 20" in signal_text:
+        elif re.search(r"\b0\s*[-–—]\s*(?:10|20)\b", str(signal_text)):
             if self.check_if_empty(swmin) or str(swmin).strip().lower() in ["", "0", "nan"]:
                 signal_art_typ = 1
             else:
                 signal_art_typ = 2
-        elif "2 - 10" in signal_text or "4 - 20" in signal_text:
+        elif re.search(r"\b(?:2\s*[-–—]\s*10|4\s*[-–—]\s*20)\b", str(signal_text)):
             signal_art_typ = 3
 
         # Sonderregel: BkAp mit 0‑10/0‑20 und definiertem swmin → OhDB
         #if signal_art_typ in (1, 2) and datentyp == "BkAp":
         #    datentyp = "BkApOhDB"
 
-        self.current_args["signal_art_typ"] = signal_art_typ
+        self.current_args["signal_art_typ"] = int(signal_art_typ)
         #return datentyp
 
     def _build_block_comment(self, current_datentyp, zeile, klartext):
@@ -193,18 +193,58 @@ class BundRArgumente(ExcelDataFrame):
                     if resolved_datentyp in type_mapping:
                        resolved_datentyp = type_mapping[resolved_datentyp]
         return resolved_datentyp
-        
-    def build_arguments(self, zeile, current_datentyp, klartext, dp_set) -> str:
+    def build_arguments(
+        self,
+        zeile,
+        current_datentyp,
+        klartext,
+        dp_set
+    ) -> str:
         """
-        Zentrale Pipeline: führt alle vorbereitenden Schritte aus und
-        gibt – falls durch Regeln modifiziert – einen ggf. neuen
-        Datentyp zurück.
+        Berechnet die Argumente für genau eine Excel-Zeile.
+        Zeilenabhängige Werte werden vorher zurückgesetzt.
+        """
 
-        Die Rückgabe wird in BundRLD erneut ausgewertet.
-        """
+        # Werte der vorherigen Excel-Zeile löschen
+        self.current_args = {
+            "signal_art_typ": 0,
+            "swmin": 0,
+            "swmax": 0,
+            "swmin_neu": 0,
+            "swmax_neu": 0,
+            "klarterxtganz": "",
+            "klappe_art": "",
+            "bm": 0,
+            "rmv": 0,
+            "ist_wert": 0,
+            "sm_almk": 0,
+            "typ_flag": "",
+            "constantermv": "BITTE BESCHALTEN",
+            "constantelfz": "BITTE BESCHALTEN",
+        }
+
         self._prepare_sollwerte(zeile)
         self._specify_signal_type(current_datentyp, zeile)
         self._build_block_comment(current_datentyp, zeile, klartext)
         self._build_rmv_und_lfz(klartext)
         self._build_typ_flag(zeile)
-        return self._check_specific_type(current_datentyp, zeile, dp_set)
+
+        return self._check_specific_type(
+            current_datentyp,
+            zeile,
+            dp_set
+        )
+    """def build_arguments(self, zeile, current_datentyp, klartext, dp_set) -> str:
+        ""
+        Zentrale Pipeline: führt alle vorbereitenden Schritte aus und
+        gibt – falls durch Regeln modifiziert – einen ggf. neuen
+        Datentyp zurück.
+
+        Die Rückgabe wird in BundRLD erneut ausgewertet.
+        ""
+        self._prepare_sollwerte(zeile)
+        self._specify_signal_type(current_datentyp, zeile)
+        self._build_block_comment(current_datentyp, zeile, klartext)
+        self._build_rmv_und_lfz(klartext)
+        self._build_typ_flag(zeile)
+        return self._check_specific_type(current_datentyp, zeile, dp_set)"""

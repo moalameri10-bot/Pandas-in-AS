@@ -1,4 +1,5 @@
 from pathlib import Path
+import pandas as pd
 class IODateien:
 
     def __init__(self, monitor_path, mapping_path):
@@ -39,11 +40,18 @@ class IODateien:
         df_valid_2 =df[mask2].copy()
         
         
-        # Mapping-Text
-        df_valid_2["text_mapping"] = (
-            df_valid_2["Karte"] + "-" + df_valid_2["Typ"] + df_valid_2["Modul-Nr."]
+        df_valid_2["Modul-Nr."] = (
+            pd.to_numeric(df_valid_2["Modul-Nr."], errors="coerce")
+            .astype("Int64")
+            .astype("string")
         )
 
+        df_valid_2["text_mapping"] = (
+            df_valid_2["Karte"].astype("string")
+            + "-"
+            + df_valid_2["Typ"].astype("string")
+            + df_valid_2["Modul-Nr."]
+        )
         # Lines Mapping1
         lines_mapping1 = [
             f'    {x}\n'
