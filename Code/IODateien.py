@@ -33,10 +33,11 @@ class IODateien:
         df_valid = df[mask].copy()
 
         # Erste Zeile überspringen
-        df_valid = df_valid.iloc[1:]
+        df_valid = df_valid.iloc[0:]
         
         mask2 = (~df["Karte"].isin(["0", "nan", "","MUSS","muss"]))
         df_valid_2 =df[mask2].copy()
+        
         
         # Mapping-Text
         df_valid_2["text_mapping"] = (

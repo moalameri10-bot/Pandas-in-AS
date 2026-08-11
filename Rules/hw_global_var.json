@@ -5,7 +5,8 @@
     ],
     "actions": [
       {"prefix": "AI_", "datatype": "INT"},
-      {"prefix": "KL_", "datatype": "AInNorm"}
+      {"prefix": "KL_", "datatype": "AInNorm"},
+      {"suffix": "_Wert", "datatype": "INT"}
     ]
   },
 
@@ -15,7 +16,6 @@
     ],
     "actions": [
       {"prefix": "AO_", "datatype": "INT"},
-      {"prefix": "KL_", "datatype": "AOutNorm"},
       {"prefix": "M_", "datatype": "INT"}
     ]
   },
@@ -25,7 +25,8 @@
       "lambda row: row['Typ'] == 'DI'"
     ],
     "actions": [
-      {"prefix": "DI_", "datatype": "BOOL"}
+      {"prefix": "DI_", "datatype": "BOOL"},
+      {"suffix": "_AlMk", "datatype": "BOOL"}
     ]
   },
 

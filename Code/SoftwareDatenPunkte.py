@@ -53,15 +53,18 @@ class SoftwaredatenpunktErzeuger(ExcelDataFrame):
                     io_hilfe=["IX","DigitalInput"]
                 case "DO":
                     io_hilfe=["QX","DigitalOutput"]
-                case "AI"|"AT":
+                case "AI":
                     io_hilfe=["IW","AnalogInput"]
+                case "AT":
+                    io_hilfe=["IW","Temperature"]
                 case "AO":
                     io_hilfe=["QW","AnalogOutput"]
                 case _:                                  # ← Fallback für unbekannte Typen
                     print(f"Unbekannter Typ: {row['Typ']} in Zeile {row}")
                     continue
+            var_typ = "AI" if row["Typ"] == "AT" else row["Typ"]
             self.df.at[idx, "IO-Map"] = ( # type: ignore
-                f'    {row["Typ"]}_{row["Datenpunkte(14)"]} AT %'
+                f'    {var_typ}_{row["Datenpunkte(14)"]} AT %'
                 f'{io_hilfe[0]}."{row["Karte"]}-{row["Typ"]}{row["Modul-Nr."]}"'
                 f'.{io_hilfe[1]}{row["IO-Nr"]};\n'
             )
