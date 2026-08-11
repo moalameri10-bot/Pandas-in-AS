@@ -20,13 +20,21 @@
     ]
   },
 
-  "DI": {
+  "DI_BkAl": {
     "conditions": [
-      "lambda row: row['Typ'] == 'DI'"
+      "lambda row: row['Typ'] == 'DI' and row['Datentyp'] == 'BkAl'"
     ],
     "actions": [
-      {"prefix": "DI_", "datatype": "BOOL"},
-      {"suffix": "_AlMk", "datatype": "BOOL"}
+      {"prefix": "DI_", "suffix": "_ALMK", "datatype": "BOOL"}
+    ]
+  },
+
+  "DI_BkBp": {
+    "conditions": [
+      "lambda row: row['Typ'] == 'DI' and row['Datentyp'] == 'BkBp'"
+    ],
+    "actions": [
+      {"prefix": "DI_", "suffix": "_Wert", "datatype": "BOOL"}
     ]
   },
 
@@ -37,19 +45,6 @@
     "actions": [
       {"prefix": "DO_", "datatype": "BOOL"},
       {"prefix": "M_", "datatype": "BOOL"}
-    ]
-  },
-
-  "SB_BM_Wert": {
-    "conditions": [
-      "lambda row, datapoint_set: str(row['Datenpunkte(14)'])[7:9] == 'SB' and (str(row['Datenpunkte(14)'])[:7] + 'BM' + str(row['Datenpunkte(14)'])[9:]) in datapoint_set"
-    ],
-    "actions": [
-      {
-        "replace": {"start": 7, "end": 9, "value": "BM"},
-        "suffix": "_Wert",
-        "datatype": "BOOL"
-      }
     ]
   },
 

@@ -17,19 +17,11 @@ class BurklimatNG:
             lines = f.readlines()
         lines .append("VAR")
 
-        datapoint_column = df["Datenpunkte(14)"].astype(str)
-        group_dp_sets = {
-            group_name: set(group["Datenpunkte(14)"].astype(str))
-            for group_name, group in df.groupby(datapoint_column.str[:7])
-        }
-
         for _, row in df.iterrows():
             varname = str(row["Datenpunkte(14)"])
             if str(varname).lower() in ["reserve","","nan"]:
                 continue
-            self._var_based_on_HW_type(
-                row, lines, group_dp_sets.get(varname[:7], set())
-            )
+            self._var_based_on_HW_type(row, lines)
             self._var_based_on_burklimat_typ(row, lines)
         lines.append("END_VAR")
 
@@ -44,7 +36,7 @@ class BurklimatNG:
         ):
             lines.append(declaration)
 
-    def _var_based_on_HW_type(self, row, lines, dp_set=None) -> str:
+    def _var_based_on_HW_type(self, row, lines) -> str:
         """
         Fügt Deklarationen basierend auf der Hardware‑Kategorie hinzu.
         """
@@ -53,9 +45,7 @@ class BurklimatNG:
         
         for datentyp in rules_HW_type:
 
-            if self.rules_engine.conditions_fulfilled(
-                    method, datentyp, row, dp_set or set()
-            ):
+            if self.rules_engine.conditions_fulfilled(method, datentyp, row, None):
                 """if (datentyp in ["BkAp"])  :
                                         lines.append(f"{name}_Wert : INT; (*{VarText}*)")
                 elif (datentyp in ["BkAl"]):
@@ -63,23 +53,15 @@ class BurklimatNG:
                 for action in self.rules_engine.get_actions(method, datentyp):
                     prefix = action.get("prefix")
                     suffix = action.get("suffix")
-                    replace = action.get("replace")
                     datatype = action["datatype"]
                     VarText = row["Klartext(maximal 42 Zeichen)"]
                     datentyp = row["Datentyp"]
                     name = row["Datenpunkte(14)"]
-                    if replace:
-                        start = replace["start"]
-                        end = replace["end"]
-                        name = (
-                            str(name)[:start] + replace["value"]
-                            + str(name)[end:]
+                    if prefix or suffix:
+                        declaration = (
+                            f"{prefix or ''}{name}{suffix or ''} : {datatype}; "
+                            f"(*{VarText}*)"
                         )
-                    if prefix:
-                        declaration = f"{prefix}{name} : {datatype}; (*{VarText}*)"
-                        self._append_unique_declaration(lines, declaration)
-                    elif suffix:
-                        declaration = f"{name}{suffix} : {datatype}; (*{VarText}*)"
                         self._append_unique_declaration(lines, declaration)
                     
                         
