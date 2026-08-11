@@ -20,7 +20,7 @@ def create_BkSgSt_Network(klarterxtganz,datenpunkt,networks,
 	functionblock1 =ET.SubElement(row1,"functionblock")
 	functionblock1.set("position","header")
 	functionblock1.set("name",datenpunkt)
-	functionblock1.set("type","BkSgSt")
+	functionblock1.set("type","Hallo")
 	
 	empty5 = ET.SubElement(row1, "empty")
 	empty6 = ET.SubElement(row1, "empty")

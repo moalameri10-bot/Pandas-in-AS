@@ -25,6 +25,7 @@ class BundRLD(SoftwaredatenpunktErzeuger):
         self.zeile = None
         self.current_datentyp: None       
         self.klartext = None
+        self.group_dp_set = set()
         self._set_current_args_back(element)
     
     def _set_current_args_back(self, element):
@@ -107,6 +108,7 @@ class BundRLD(SoftwaredatenpunktErzeuger):
         gruppe =self.sort_ascending(by=["Modul-Nr.", "IO-Nr"], df=gruppe)
         gruppen_name = self._build_group_name(name)
         self._prepare_groups(gruppe)
+        self.group_dp_set = set(gruppe["Datenpunkte(14)"].astype(str))
         self.logger.debug("groups are build")
         return gruppen_name
 
@@ -124,7 +126,9 @@ class BundRLD(SoftwaredatenpunktErzeuger):
         ):
             self._set_datentyp(
                 self.argumente.build_arguments(
-                    self.zeile, self.current_datentyp, self.klartext, self.dp_set
+                    self.zeile, self.current_datentyp, self.klartext,
+                    self.group_dp_set
+                    if self.current_datentyp == "BkSgSt" else self.dp_set
                 )
             )
             self.current_args.update(self.argumente.current_args)
