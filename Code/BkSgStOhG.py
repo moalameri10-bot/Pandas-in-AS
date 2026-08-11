@@ -81,7 +81,7 @@ def create_BkSgSt_OhG_Network(klarterxtganz,datenpunkt,networks,
 			
 	match signal_art_typ: 
 		case 0:
-			signal_art = "0"
+			signal_art = "BITTE BESCHALTEN"
 		case 1:
 			signal_art = "CONST_AO_Typ_0"
 		case 2:
@@ -89,7 +89,7 @@ def create_BkSgSt_OhG_Network(klarterxtganz,datenpunkt,networks,
 		case 3:
 			signal_art = "CONST_AO_Typ_2"
 		case _:
-			signal_art = "1"
+			signal_art = "BITTE BESCHALTEN"
 		
             
 	analog4=ET.SubElement(row3,"analog")
