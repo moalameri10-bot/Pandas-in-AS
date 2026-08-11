@@ -60,9 +60,9 @@ def create_BkSgSt_Oertlich_Network(klarterxtganz, datenpunkt, networks,
 	output2 = ET.SubElement(function1, "output")
 	output2.set("name", "3")
 
-	analog2 = ET.SubElement(row2, "analog")
-	analog2.set("type", "output")
-	analog2.set("name", "AO_" + datenpunkt)
+	coil1=ET.SubElement(row2,"coil")
+	coil1.set("type","open")
+	coil1.set("name","AO_"+datenpunkt)
 	
 	row3 = ET.SubElement(network, "row")
 	
