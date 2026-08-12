@@ -22,9 +22,13 @@ def create_BkAl_Network(klarterxtganz,datenpunkt,networks,typ_flag):
 	row2=ET.SubElement(network,"row")
 	
 	contact1=ET.SubElement(row2,"contact")
-	contact1.set("type","closed")
-	contact1.set("name","DI_"+datenpunkt)
 	
+	if "STOE100" in datenpunkt:
+		contact1.set("name","M_"+datenpunkt)
+		contact1.set("type","open")
+	else:
+		contact1.set("name","DI_"+datenpunkt)
+		contact1.set("type","closed")
 	functionblock2 =ET.SubElement(row2, "functionblock")
 	functionblock2.set("position","top")
 	functionblock2.set("type","BkAl")
