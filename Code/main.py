@@ -27,7 +27,9 @@ def main():
     # package Baum erstellen 
     package.set_package()
     # network Objekt für cyclic.ld erstellen
-    network = Networks() 
+    network = Networks()
+    sammelstoerung_network = Networks()
+    sammelstoerung_network.set_networks()
 
 
     # Data Frame Objekt erstellen
@@ -90,6 +92,13 @@ def main():
 
     # sast_var und sast_st erstellen 
     sast.build_sast_dateien(pf_dict.get("sast_var_path"),pf_dict.get("sast_st_path"),package.objekt,package)
+
+    # Alle Sammelstoerungsnetzwerke gemeinsam in eine Cyclic.ld schreiben
+    df.build_sammelstoerung_networks(sammelstoerung_network.element)
+    pfade.build_and_create("sast_ld_dir")
+    df.create_ld_file(
+        pf_dict.get("sast_ld_path"), sammelstoerung_network.get_networks()
+    )
 
 
 if __name__ == "__main__":

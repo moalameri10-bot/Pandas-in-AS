@@ -9,6 +9,8 @@
   "import_sast_dir": ["import_dir","SAST_Output"],
   "sast_st_path": ["import_sast_dir","SASTCyclic.st"],
   "sast_var_path": ["import_sast_dir","SAST.var"],
+  "sast_ld_dir": ["import_dir", "SAST"],
+  "sast_ld_path": ["sast_ld_dir", "Cyclic.ld"],
   "excel_path_var": ["datenpunkt_dir", "Var_Eplan.xlsx"],
   "excel_path_allgemein": ["data_dir", "Allgemein.xlsx"],
   "excel_path_ref": ["data_dir", "SPS_Ref.xlsx"],
