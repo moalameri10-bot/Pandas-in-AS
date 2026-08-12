@@ -19,16 +19,25 @@
       {"prefix": "M_", "datatype": "INT"}
     ]
   },
-
-  "DI": {
+  "DI_BkAl": {
     "conditions": [
-      "lambda row: row['Typ'] == 'DI'"
+      "lambda row: row['Typ'] == 'DI' and row['Datentyp'] == 'BkAl'"
     ],
     "actions": [
       {"prefix": "DI_", "datatype": "BOOL"},
       {"suffix": "_AlMk", "datatype": "BOOL"}
     ]
   },
+  "DI_BkBp": {
+    "conditions": [
+      "lambda row: row['Typ'] == 'DI' and row['Datentyp'] == 'BkBp'"
+    ],
+    "actions": [
+      {"prefix": "DI_", "datatype": "BOOL"},
+      {"suffix": "_Wert", "datatype": "BOOL"}
+    ]
+  },
+
 
   "DO": {
     "conditions": [
@@ -45,7 +54,25 @@
       "lambda row: 'Sammelstoermeldung' in row['Klartext(maximal 42 Zeichen)'] "
     ],
     "actions": [
-      {"prefix": "M_", "datatype": "BOOL"}
+      {"prefix": "M_", "datatype": "BOOL"},
+      {"suffix": "_AlMk", "datatype": "BOOL"}
+      
+    ]
+  },
+   "SW_BkBp": {
+    "conditions": [
+      "lambda row: row['Typ'] == '' and row['Datentyp'] == ('BkBp' or 'BkAp')"
+    ],
+    "actions": [
+      {"suffix": "_Wert", "datatype": "BOOL"}
+    ]
+  },
+  "SW_BkAl": {
+    "conditions": [
+      "lambda row: row['Typ'] == '' and row['Datentyp'] == 'BkAl'"
+    ],
+    "actions": [      
+      {"suffix": "_AlMk", "datatype": "BOOL"}
     ]
   }
 }
