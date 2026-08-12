@@ -76,7 +76,9 @@ def create_BkSb_Network(klarterxtganz,datenpunkt,networks,typ_flag):
 
     row5 =ET.SubElement(network, "row")
 
-    empty7 = ET.SubElement(row5, "empty")
+    contact2= ET.SubElement(row5,"contact")
+    contact2.set("type", "open")
+    contact2.set("name", datenpunkt[:7] + "BMxx" + datenpunkt[11:] + "_Wert")
     
     functionblock5 =ET.SubElement(row5,"functionblock")
     functionblock5.set("position","middle")
