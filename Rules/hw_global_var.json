@@ -69,7 +69,7 @@
   },
   "SW_BkAl": {
     "conditions": [
-      "lambda row: row['Typ'] == '' and row['Datentyp'] == 'BkAl'"
+      "lambda row: row['Typ'] == '' and row['Datentyp'] == 'BkAl' and 'Sammelstoermeldung' not in row['Klartext(maximal 42 Zeichen)']"
     ],
     "actions": [      
       {"suffix": "_AlMk", "datatype": "BOOL"}
