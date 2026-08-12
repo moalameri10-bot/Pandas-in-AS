@@ -105,9 +105,17 @@ class BundRArgumente(ExcelDataFrame):
         if current_datentyp == "BkZl":
             self.current_args["klarterxtganz"] = str(klartext)
         else:
+            def format_io_number(value):
+                text = str(value).strip()
+                try:
+                    number = float(text)
+                except (TypeError, ValueError):
+                    return text
+                return str(int(number)) if number.is_integer() else text
+
             io_typ = zeile["Typ"]
-            modul_nr = zeile["Modul-Nr."]
-            io_nr = zeile["IO-Nr"]
+            modul_nr = format_io_number(zeile["Modul-Nr."])
+            io_nr = format_io_number(zeile["IO-Nr"])
             self.current_args["klarterxtganz"] = f"{klartext} - {io_typ}{modul_nr}/{io_nr}"
 
     def _build_rmv_und_lfz(self, klartext):
