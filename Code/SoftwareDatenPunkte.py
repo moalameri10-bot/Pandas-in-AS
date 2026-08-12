@@ -59,6 +59,8 @@ class SoftwaredatenpunktErzeuger(ExcelDataFrame):
                     io_hilfe=["IW","Temperature"]
                 case "AO":
                     io_hilfe=["QW","AnalogOutput"]
+                case "":
+                    continue
                 case _:                                  # ← Fallback für unbekannte Typen
                     print(f"Unbekannter Typ: {row['Typ']} in Zeile {row}")
                     continue
