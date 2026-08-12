@@ -135,6 +135,22 @@ class BundRLD(SoftwaredatenpunktErzeuger):
             self._call_KOP_function()
             self.logger.debug("LD gebildet")
 
+    def build_sammelstoerung_networks(self, element):
+        """Erzeugt je vorhandener Sammelstoermeldung genau ein BkAl-Netzwerk."""
+        sammelstoerungen = self.df[
+            (self.df["Datentyp"] == "BkAl")
+            & self.df["Datenpunkte(14)"].astype(str).str.endswith("STOE100")
+        ].drop_duplicates(subset=["Datenpunkte(14)"])
+
+        for _, zeile in sammelstoerungen.iterrows():
+            self.registry.execute(
+                NetworkType.BKAL,
+                klarterxtganz=zeile["Klartext(maximal 42 Zeichen)"],
+                datenpunkt=zeile["Datenpunkte(14)"],
+                networks=element,
+                typ_flag="",
+            )
+
     def create_ld_file(self, ld_pfad, network):
         """Schreibt das fertige Ladder‑XML‑Programm in eine Datei."""
         ld_content = (
