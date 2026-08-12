@@ -112,11 +112,26 @@ class BundRLD(SoftwaredatenpunktErzeuger):
         self.logger.debug("groups are build")
         return gruppen_name
 
+    @staticmethod
+    def is_global_only(zeile) -> bool:
+        """Erkennt Zeilen ohne Hardware, die nur in Global.VAR gehören."""
+        hardware = str(zeile["Karte"]).strip()
+        datentyp = str(zeile["Datentyp"]).strip()
+        datenpunkt = str(zeile["Datenpunkte(14)"]).strip()
+        return (
+            hardware.lower() in ("", "0", "nan")
+            and datentyp != "BkZl"
+            and not datenpunkt.endswith("STOE100")
+        )
+
     def build_ladder_diagram(self, zeile, element):
         """
         Verarbeitet eine einzelne Zeile; legt bei passenden Datentypen
         die Parameter fest und ruft ggf. den Netzwerkgenerator auf.
         """
+        if self.is_global_only(zeile):
+            return
+
         hardware = zeile["Karte"]
         self._set_current_args_back(element)
         self._update_row(zeile)
