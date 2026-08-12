@@ -21,6 +21,8 @@ class NetworkType(Enum):
     BKSGST_OHG = "BkSgStOhG"
     BKSGST_OERT = "BkSgStOert"
     BKZL = "BkZl"
+    BkSw = "BkSw"
+    BkBa = "BkBa"
 
 
 # ============================================================
