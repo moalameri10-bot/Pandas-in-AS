@@ -68,8 +68,10 @@ def main():
         sast.set_l_l1_l2_vl(gruppen_name_safe)
         
         # über die Zeilen vom Dataframe iterieren 
-        for idx, zeile in gruppe.iterrows():      
-            
+        for idx, zeile in gruppe.iterrows():
+            if df.is_global_only(zeile):
+                continue
+
             # Ladder Diagramm für Cyclic.ld bauen 
             df.build_ladder_diagram(zeile, network.element)
 
