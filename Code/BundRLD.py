@@ -13,7 +13,7 @@ class BundRLD(SoftwaredatenpunktErzeuger):
     """
 
     # Klassen-Konstante: Datentypen, bei denen LD generiert wird
-    BR_TYPEN = ['BkAl', 'BkAp', 'BkBp', 'BkSb', 'BkSbKl', 'BkSgSt', 'BkZl']
+    BR_TYPEN = ['BkAl', 'BkAp', 'BkBp', 'BkSb', 'BkSbKl', 'BkSgSt', 'BkZl' ,'BkSw' , 'BkBa']
     
     def __init__(self, excel_path, rulepath, df_ref_path, df_allgemein_path, element):
         self.logger = logging.getLogger(self.__class__.__name__)
