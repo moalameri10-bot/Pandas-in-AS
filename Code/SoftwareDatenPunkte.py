@@ -259,9 +259,10 @@ class SoftwaredatenpunktErzeuger(ExcelDataFrame):
         self.build_referenz_dataframe(df_ref_path)
         self.df["Datenpunkte(14)"] = self.df["Datenpunkte(14)"].astype(str) 
         self._build_IO_Map()          
-        self._build_groups_based_on_data_points()
+        
         self._build_allgemeine_daten(df_allgemein_path)
         self._build_sammelstoerungen()
+        self._build_groups_based_on_data_points()
         self.df= self._prepare_dataframe(self.df)
         self._finalize_dataframe()
         self.dp_set = set(self.df["Datenpunkte(14)"].astype(str))
