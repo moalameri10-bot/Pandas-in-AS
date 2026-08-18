@@ -52,7 +52,10 @@ def create_BkAp_OhDB_Network(klarterxtganz,datenpunkt,networks,
     
     output2=ET.SubElement(functionblock4,"output")
     output2.set("name","Wert")
-    empty4 = ET.SubElement(row2, "empty")
+
+    analog1=ET.SubElement(row2,"analog")
+    analog1.set("type","open")
+    analog1.set("name",datenpunkt+"_Wert")
 
     row3 = ET.SubElement(network, "row")
 

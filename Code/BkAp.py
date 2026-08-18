@@ -56,10 +56,11 @@ def create_BkAp_Network(klarterxtganz,datenpunkt,networks,
     
     output2=ET.SubElement(functionblock4,"output")
     output2.set("name","Wert")
+
+    analog1=ET.SubElement(row2,"analog")
+    analog1.set("type","open")
+    analog1.set("name",datenpunkt+"_Wert")
     
-    analog=ET.SubElement(row2,"analog")
-    analog.set("type","output")
-    analog.set("name",datenpunkt+"_Wert")
 
     row3 = ET.SubElement(network, "row")
 
