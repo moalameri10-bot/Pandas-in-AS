@@ -133,7 +133,8 @@ class ExcelDataFrame:
     def sort_ascending(self, by: list[str] | str, df, keep_first_rows: int = 0):
         """
         DataFrame nach einer oder mehreren Spalten aufsteigend sortieren.
-        Nicht‑numerische Werte werden vor dem Sortieren zu Zahlen konvertiert.
+        Für die Sortierung werden numerische Hilfswerte verwendet, ohne die
+        ursprünglichen Zellinhalte zu verändern.
         Optional können die ersten N Zeilen in ihrer Reihenfolge behalten
         werden.
         """
@@ -142,20 +143,31 @@ class ExcelDataFrame:
             if isinstance(by, str):
                 by = [by]
 
-            df_sort = df.copy()
-            for col in by:
-                if col in df_sort.columns:
-                    # Spalte in Nummern umwandeln (Fehler → NaN)
-                    df_sort[col] = self.konvert_to_number(df_sort[col])
+            missing = [col for col in by if col not in df.columns]
+            if missing:
+                raise KeyError(
+                    f"Sortierspalten fehlen: {', '.join(missing)}"
+                )
+
+            def numeric_sort_key(series):
+                return self.konvert_to_number(series)
 
             if keep_first_rows > 0:
                 # Erste N Zeilen separieren, Rest sortieren, dann zusammenführen
-                head = df_sort.iloc[:keep_first_rows]
-                tail = df_sort.iloc[keep_first_rows:].sort_values(by=by)
+                head = df.iloc[:keep_first_rows]
+                tail = df.iloc[keep_first_rows:].sort_values(
+                    by=by,
+                    key=numeric_sort_key,
+                    kind="stable",
+                )
                 df = pd.concat([head, tail], ignore_index=True)
             else:
                 # Alles sortieren
-                df = df_sort.sort_values(by=by).reset_index(drop=True)
+                df = df.sort_values(
+                    by=by,
+                    key=numeric_sort_key,
+                    kind="stable",
+                ).reset_index(drop=True)
             self.logger.debug(f"die Spalte {by} wurde sortiert")
             return df
         except Exception:

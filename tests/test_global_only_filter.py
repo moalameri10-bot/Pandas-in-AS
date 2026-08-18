@@ -65,6 +65,7 @@ class GlobalOnlyFilterTest(unittest.TestCase):
             "Komma-position": "",
             "AP/SWmin": "",
             "AP/SWmax": "",
+            "SWaut": "",
         }
         with tempfile.TemporaryDirectory() as temp_dir:
             Path(temp_dir, "Global.VAR").write_text("", encoding="utf-8")
@@ -84,6 +85,7 @@ class GlobalOnlyFilterTest(unittest.TestCase):
                 "Komma-position": "",
                 "AP/SWmin": "",
                 "AP/SWmax": "",
+                "SWaut": "",
             })
 
         with tempfile.TemporaryDirectory() as temp_dir:

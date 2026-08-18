@@ -18,7 +18,21 @@ class SoftwaredatenpunktErzeuger(ExcelDataFrame):
         self.rules_engine = JsonRules(rulepath)
         self.anlagen_anzahl = 0
         self.gruppen = None
+        self.source_excel_rows = self._build_source_excel_rows()
         self.dp_set = set(self.df['Datenpunkte(14)'].astype(str))
+
+    def _build_source_excel_rows(self):
+        """Ordnet Datenpunkte ihren ursprünglichen Zeilen in der Exceldatei zu."""
+        source_rows = {}
+        if self.df is None or "Datenpunkte(14)" not in self.df.columns:
+            return source_rows
+
+        for index, value in self.df["Datenpunkte(14)"].items():
+            datapoint = str(value).strip()
+            if datapoint.lower() in ("", "nan", "reserve", "muss"):
+                continue
+            source_rows.setdefault(datapoint, []).append(int(index) + 2)
+        return source_rows
      
     def _set_anlagen_anzahl(self):
         """Zählt die echten Anlagen‑Gruppen (ohne Reserve/MUSS/... )."""

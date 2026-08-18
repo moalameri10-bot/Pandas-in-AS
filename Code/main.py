@@ -10,6 +10,7 @@ from Package import Package
 from IODateien import IODateien
 from BurklimatNG import BurklimatNG
 from HardwareGenerator import HardwareGenerator
+from DataValidator import DataValidationError, DataValidator
 
 #für Debuggen 
 #from logging_setup import setup_logging
@@ -21,6 +22,23 @@ def process_group_row(df, sast, zeile, network_element):
 
     if not df.is_global_only(zeile):
         df.build_ladder_diagram(zeile, network_element)
+
+
+def write_error_log(error, directory=".", timestamp=None):
+    """Schreibt fachliche Fehler kompakt, technische Fehler mit Traceback."""
+    timestamp = timestamp or datetime.datetime.now().strftime("%Y.%m.%d_%H-%M")
+    log_filename = os.path.join(directory, f"error_{timestamp}.log")
+
+    with open(log_filename, "w", encoding="utf-8") as file:
+        file.write(f"Fehlerprotokoll vom {timestamp}\n\n")
+        if isinstance(error, DataValidationError):
+            file.write("Validierungsfehler in Var_Eplan.xlsx\n\n")
+            file.write("\n".join(f"- {item}" for item in error.errors))
+            file.write("\n")
+        else:
+            traceback.print_exception(error, file=file)
+
+    return log_filename
 
 
 def main():
@@ -43,6 +61,10 @@ def main():
 
     # Data Frame Objekt erstellen
     df = BundRLD(pf_dict.get("excel_path_var"),pf_dict.get("rulepath"),pf_dict.get("excel_path_ref"),pf_dict.get("excel_path_allgemein"),network.element)
+
+    # Fachliche Eingabedaten vor jeder Dateiausgabe gemeinsam prüfen
+    DataValidator().validate(df.df, df.source_excel_rows)
+
     # Excel Datei mit Software Datenpunkte erstellen
     df.extract_excel_with_softwrare_dp(pf_dict.get("excel_path_output"))    
 
@@ -124,15 +146,8 @@ if __name__ == "__main__":
         print ("Die Dateien wurden erfolgreich erstellt.")
         input("Drück Enter zum Beenden")
 
-    except Exception:
-
-        timestamp = datetime.datetime.now().strftime("%Y.%m.%d_%H-%M")
-        log_filename = os.path.join(f"error_{timestamp}.log")
-
-        # Fehler in eine Datei schreiben
-        with open(log_filename, "w", encoding="utf-8") as f:
-            f.write(f"Fehlerprotokoll vom {timestamp}\n\n")
-            traceback.print_exc(file=f)
+    except Exception as error:
+        log_filename = write_error_log(error)
 
         print(f"Ein Fehler ist aufgetreten! Details findest du in {log_filename}.")
         input("Drück Enter zum Beenden")
