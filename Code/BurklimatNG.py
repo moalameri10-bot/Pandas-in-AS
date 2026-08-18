@@ -94,7 +94,8 @@ class BurklimatNG:
                         "VarUnit": str(row["Einheit"]),
                         "VarKomma": str(row["Komma-position"]),
                         "VarAktWertmin": str(row["AP/SWmin"]),
-                        "VarAktWertmax": str(row["AP/SWmax"])
+                        "VarAktWertmax": str(row["AP/SWmax"]),
+                        "VarSwaut": str(row["SWaut"])
                     }
                     template = action["template"].format(**values)                       
                     lines.append(template)

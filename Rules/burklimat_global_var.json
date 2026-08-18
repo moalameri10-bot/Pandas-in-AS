@@ -65,7 +65,7 @@
     ],
     "actions": [
       {
-        "template": "{VarName} : BkSw := (Kpos:={VarKomma},SWaut:= 0,SWmin:={VarAktWertmin},SWmax:={VarAktWertmax},Gruppe:='{VarGruppe}',Klartext:='{VarText}',Unit:='{VarUnit}'); (*{VarText}*)"
+        "template": "{VarName} : BkSw := (Kpos:={VarKomma},SWaut:= {VarSwaut},SWmin:={VarAktWertmin},SWmax:={VarAktWertmax},Gruppe:='{VarGruppe}',Klartext:='{VarText}',Unit:='{VarUnit}'); (*{VarText}*)"
       }
     ]
   },
