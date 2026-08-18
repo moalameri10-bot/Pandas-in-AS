@@ -14,6 +14,14 @@ from BurklimatNG import BurklimatNG
 #from logging_setup import setup_logging
 
 
+def process_group_row(df, sast, zeile, network_element):
+    """Verarbeitet eine Zeile getrennt für SAST-ST und Hardware-Ladder."""
+    sast.set_l1_l4_l5(zeile)
+
+    if not df.is_global_only(zeile):
+        df.build_ladder_diagram(zeile, network_element)
+
+
 def main():
 
     # Pfade Objekte erstellen und setzen
@@ -69,14 +77,9 @@ def main():
         
         # über die Zeilen vom Dataframe iterieren 
         for idx, zeile in gruppe.iterrows():
-            if df.is_global_only(zeile):
-                continue
-
-            # Ladder Diagramm für Cyclic.ld bauen 
-            df.build_ladder_diagram(zeile, network.element)
-
-            # weitere Sast linen bauen 
-            sast.set_l1_l4_l5(zeile)
+            # SASTCyclic.st berücksichtigt Hardware- und Software-Datenpunkte.
+            # Der Global-only-Filter gilt nur für die Ladder-Erzeugung.
+            process_group_row(df, sast, zeile, network.element)
             
         # Pfade und Ordnern für Hardware  
         pfade.build_and_create("anlagen_ordner",gruppen_name_safe=gruppen_name_safe)
