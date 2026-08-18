@@ -75,7 +75,7 @@ class SammelstoerungLdTest(unittest.TestCase):
         result = paths.build(create_missing=False)
 
         self.assertEqual(
-            PROJECT_DIR / "SPS_Import_Dateien" / "SAST" / "Cyclic.ld",
+            PROJECT_DIR / "SPS_Import_Dateien" / "SASTBK" / "Cyclic.ld",
             Path(result["sast_ld_path"]),
         )
 

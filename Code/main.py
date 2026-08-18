@@ -9,6 +9,7 @@ from SastcGenerator import SastcGenerator
 from Package import Package
 from IODateien import IODateien
 from BurklimatNG import BurklimatNG
+from HardwareGenerator import HardwareGenerator
 
 #für Debuggen 
 #from logging_setup import setup_logging
@@ -54,6 +55,10 @@ def main():
     gl_var = BurklimatNG(pf_dict.get("rulepath"),pf_dict.get("data_dir"))
     gl_var.build_ng_datei(df.df,pf_dict.get("BurklimatNG_output"))
 
+    # Hardwarekonfiguration aus den IO-Karten der Datenpunktliste erstellen
+    hardware = HardwareGenerator(pf_dict.get("hardware_template_path"))
+    hardware.write(df.df, pf_dict.get("hardware_output_path"))
+
     # Sast Objekt erstellen für SAST.var und SASTCyclic.st
     sast=SastcGenerator(pf_dict.get("data_dir"),df.anlagen_anzahl)
 
@@ -96,7 +101,10 @@ def main():
         shutil.copy(pfade_intern.get("Var_path"), pfade_intern.get("anlagen_ordner"))  # type: ignore # überschreibt ggf. vorhandene Dateien
 
     # sast_var und sast_st erstellen 
-    sast.build_sast_dateien(pf_dict.get("sast_var_path"),pf_dict.get("sast_st_path"),package.objekt,package)
+    sast.build_sast_dateien(
+        pf_dict.get("sast_var_path"),
+        pf_dict.get("sast_st_path"),
+    )
 
     # Alle Sammelstoerungsnetzwerke gemeinsam in eine Cyclic.ld schreiben
     df.build_sammelstoerung_networks(sammelstoerung_network.element)

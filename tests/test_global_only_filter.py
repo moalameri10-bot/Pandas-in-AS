@@ -64,6 +64,7 @@ class GlobalOnlyFilterTest(unittest.TestCase):
             "Einheit": "",
             "Komma-position": "",
             "AP/SWmin": "",
+            "AP/SWmax": "",
         }
         with tempfile.TemporaryDirectory() as temp_dir:
             Path(temp_dir, "Global.VAR").write_text("", encoding="utf-8")
