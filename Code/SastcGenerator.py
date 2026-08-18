@@ -132,14 +132,10 @@ class SastcGenerator:
         var_code = "\n\n".join(parts)
         return var_code
      
-    def build_sast_dateien(self, var_pfad, st_pfad, objekt, package):
-        """Schreibt den generierten Text in Dateien und fügt ihn dem
-        `package`‑XML hinzu."""
+    def build_sast_dateien(self, var_pfad, st_pfad):
+        """Schreibt die generierten SAST-Inhalte in die Zieldateien."""
         st_content = self._build_st_content()
         var_content = self._build_var_content()
-
-        package.build_subelement(objekt, "ST", st_content)
-        package.build_subelement(objekt, "var", var_content)
 
         with open(var_pfad, "w", encoding="utf-8") as f:
             f.write(var_content)
