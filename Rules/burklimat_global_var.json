@@ -15,7 +15,7 @@
     ],
     "actions": [
       {
-        "template": "{VarName} : BkAp := (Kpos:={VarKomma},Gruppe:='{VarGruppe}',Klartext:='{VarText}',Unit:='{VarUnit}',OG:=9999,UG:=0); (*{VarText}*)"
+        "template": "{VarName} : BkAp := (Kpos:={VarKomma},Gruppe:='{VarGruppe}',Klartext:='{VarText}',Unit:='{VarUnit}',OG:=9999,UG:=-9999); (*{VarText}*)"
       }
     ]
   },
@@ -65,7 +65,7 @@
     ],
     "actions": [
       {
-        "template": "{VarName} : BkSw := (Kpos:={VarKomma},SWaut:='',SWmin:={VarAktWertmin},SWmax:={VarAktWertmax},Gruppe:='{VarGruppe}',Klartext:='{VarText}',Unit:='{VarUnit}'); (*{VarText}*)"
+        "template": "{VarName} : BkSw := (Kpos:={VarKomma},SWaut:= 0,SWmin:={VarAktWertmin},SWmax:={VarAktWertmax},Gruppe:='{VarGruppe}',Klartext:='{VarText}',Unit:='{VarUnit}'); (*{VarText}*)"
       }
     ]
   },
@@ -75,7 +75,7 @@
     ],
     "actions": [
       {
-        "template": "{VarName} : BkZl := (Klartext:='{VarText}',OG:=9999,Unit:='{VarUnit}',Kpos:={VarKomma},Gruppe:='{VarGruppe}'); (*{VarText}*)"
+        "template": "{VarName} : BkZl := (Klartext:='{VarText}',OG:=9999999,Unit:='{VarUnit}',Kpos:={VarKomma},Gruppe:='{VarGruppe}'); (*{VarText}*)"
       }
     ]
   },
