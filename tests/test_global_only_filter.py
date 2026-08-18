@@ -72,6 +72,30 @@ class GlobalOnlyFilterTest(unittest.TestCase):
 
         self.assertIn("AAA0001SMxx001 : BkAl", result)
 
+    def test_each_plant_gets_its_own_var_block(self):
+        rows = []
+        for datapoint in ("AAA0001SMxx001", "BBB0002SMxx001"):
+            rows.append({
+                **row(datapoint, "BkAl").to_dict(),
+                "Typ": "",
+                "Klartext(maximal 42 Zeichen)": "Softwaremeldung",
+                "Einheit": "",
+                "Komma-position": "",
+                "AP/SWmin": "",
+                "AP/SWmax": "",
+            })
+
+        with tempfile.TemporaryDirectory() as temp_dir:
+            Path(temp_dir, "Global.VAR").write_text(
+                "(* Globale Vorlage *)", encoding="utf-8"
+            )
+            generator = BurklimatNG(str(RULES_DIR), temp_dir)
+            result = generator.var_global(pd.DataFrame(rows))
+
+        self.assertIn("VAR (* Anlage AAA0001 *)", result)
+        self.assertIn("VAR (* Anlage BBB0002 *)", result)
+        self.assertEqual(2, result.count("END_VAR"))
+
 
 if __name__ == "__main__":
     unittest.main()

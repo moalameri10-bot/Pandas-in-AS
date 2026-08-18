@@ -1,5 +1,6 @@
 import os
 from pathlib import Path
+from collections import OrderedDict
 from JsonRules import JsonRules
 
 class BurklimatNG:
@@ -12,20 +13,36 @@ class BurklimatNG:
         self.datei_path = os.path.join(global_var, "Global.VAR")
     
     def var_global(self, df) -> str:
-        """Erzeugt den kompletten VAR‑Abschnitt aus dem DataFrame."""
+        """Erzeugt für jede Anlage einen eigenen globalen VAR-Abschnitt."""
         with open(self.datei_path, "r", encoding="utf-8") as f:
-            lines = f.readlines()
-        lines .append("VAR")
+            basis = f.read().rstrip()
+
+        anlagen = OrderedDict()
 
         for _, row in df.iterrows():
-            varname = row["Datenpunkte(14)"]
-            if str(varname).lower() in ["reserve","","nan"]:
+            varname = str(row["Datenpunkte(14)"]).strip()
+            if varname.lower() in ["reserve", "", "nan", "muss"]:
                 continue
+
+            anlagen_name = varname[:7]
+            lines = anlagen.setdefault(anlagen_name, [])
             self._var_based_on_HW_type(row, lines)
             self._var_based_on_burklimat_typ(row, lines)
-        lines.append("END_VAR")
 
-        return "\n".join(lines)
+        blocks = []
+        if basis:
+            blocks.append(basis)
+
+        for anlagen_name, lines in anlagen.items():
+            if not lines:
+                continue
+            blocks.append(
+                f"VAR (* Anlage {anlagen_name} *)\n"
+                + "\n".join(lines)
+                + "\nEND_VAR"
+            )
+
+        return "\n\n".join(blocks)
     
     def _var_based_on_HW_type(self, row, lines) -> str:
         """
