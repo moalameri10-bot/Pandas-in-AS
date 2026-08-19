@@ -29,17 +29,11 @@ class SwConfigurationGenerator:
     def build_tree(self, df):
         ET.register_namespace("", SW_CONFIGURATION_NAMESPACE)
         root = deepcopy(self.template_root)
-        cyclic_4 = root.find("sw:TaskClass[@Name='Cyclic#4']", NS)
         cyclic_5 = root.find("sw:TaskClass[@Name='Cyclic#5']", NS)
-        if cyclic_4 is None or cyclic_5 is None:
+        if  cyclic_5 is None:
             raise ValueError(
-                f"TaskClass 'Cyclic#4' oder 'Cyclic#5' fehlt in {self.template_path}"
+                f"TaskClass 'Cyclic#5' fehlt in {self.template_path}"
             )
-
-        for task in list(cyclic_4):
-            source = str(task.get("Source", ""))
-            if source.startswith(("Anwendung.Anlagen.", "Anwendung.Hardware.")):
-                cyclic_4.remove(task)
 
         for task in list(cyclic_5):
             source = str(task.get("Source", ""))
