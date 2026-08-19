@@ -11,6 +11,7 @@ from IODateien import IODateien
 from BurklimatNG import BurklimatNG
 from HardwareGenerator import HardwareGenerator
 from DataValidator import DataValidationError, DataValidator
+from SwConfigurationGenerator import SwConfigurationGenerator
 
 #für Debuggen 
 #from logging_setup import setup_logging
@@ -80,6 +81,15 @@ def main():
     # Hardwarekonfiguration aus den IO-Karten der Datenpunktliste erstellen
     hardware = HardwareGenerator(pf_dict.get("hardware_template_path"))
     hardware.write(df.df, pf_dict.get("hardware_output_path"))
+
+    # CPU-Softwarekonfiguration mit einem Task je erkannter Anlage erstellen
+    sw_configuration = SwConfigurationGenerator(
+        pf_dict.get("sw_configuration_template_path")
+    )
+    sw_configuration.write(
+        df.df,
+        pf_dict.get("sw_configuration_output_path"),
+    )
 
     # Sast Objekt erstellen für SAST.var und SASTCyclic.st
     sast=SastcGenerator(pf_dict.get("data_dir"),df.anlagen_anzahl)
