@@ -20,7 +20,7 @@ def create_BkSgSt_Network(klarterxtganz,datenpunkt,networks,
 	functionblock1 =ET.SubElement(row1,"functionblock")
 	functionblock1.set("position","header")
 	functionblock1.set("name",datenpunkt)
-	functionblock1.set("type","Hallo")
+	functionblock1.set("type","BkSgSt")
 	
 	empty5 = ET.SubElement(row1, "empty")
 	empty6 = ET.SubElement(row1, "empty")
@@ -56,11 +56,11 @@ def create_BkSgSt_Network(klarterxtganz,datenpunkt,networks,
 	input2.set("name","In")
 	
 	output2=ET.SubElement(function1,"output")
-	output2.set("name","3")
+	output2.set("name","")
 
-	coil1=ET.SubElement(row2,"coil")
-	coil1.set("type","open")
-	coil1.set("name","AO_"+datenpunkt)
+	analog2=ET.SubElement(row2,"coil")
+	analog2.set("type","output")
+	analog2.set("name","AO_"+datenpunkt)
 	
 	
 	
