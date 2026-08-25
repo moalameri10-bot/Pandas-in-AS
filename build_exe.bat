@@ -1,14 +1,14 @@
 @echo off
 setlocal
-
-rem Always run from the directory containing this script.
+chcp 65001 >nul
+ 
 cd /d "%~dp0"
 
 set "APP_NAME=Pandas-in-AS"
 set "ENTRY_POINT=Code\main.py"
 set "WORK_DIR=build\pyinstaller"
 set "SPEC_DIR=build"
-set "DIST_DIR=Code"
+set "DIST_DIR=ausführbare_Datei"
 
 echo Building %APP_NAME%.exe ...
 
