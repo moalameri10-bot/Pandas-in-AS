@@ -37,21 +37,30 @@ class BundRArgumente(ExcelDataFrame):
         swmax = zeile.get("AP/SWmax", 0)
         komma = zeile.get("Komma-position", None)
 
+        def is_missing(value):
+            return self.check_if_empty(value) or str(value).strip().lower() in (
+                "", "nan"
+            )
+
+        def prepare_limit(value, factor=None):
+            if is_missing(value):
+                return "BITTE_BESCHALTEN"
+            if factor is None:
+                return value
+            try:
+                return str(int(float(value)) * factor)
+            except (TypeError, ValueError):
+                return "BITTE_BESCHALTEN"
+
         # wenn kein gültiges Komma angegeben ist, bleibt alles wie es ist
         if self.check_if_empty(komma) or komma in [None, ""] or float(komma or 0) == 0:
-            swmin_neu = swmin
-            swmax_neu = swmax
+            swmin_neu = prepare_limit(swmin)
+            swmax_neu = prepare_limit(swmax)
         else:
             komma_int = int(float(komma))
-            try:
-                swmin_float = int(float(swmin))
-                swmax_float = int(float(swmax))
-            except ValueError:
-                swmin_float = 0
-                swmax_float = 0
             faktor = 10 ** komma_int
-            swmin_neu = str(swmin_float * faktor)
-            swmax_neu = str(swmax_float * faktor)
+            swmin_neu = prepare_limit(swmin, faktor)
+            swmax_neu = prepare_limit(swmax, faktor)
 
         self.current_args["swmin"] = swmin
         self.current_args["swmax"] = swmax

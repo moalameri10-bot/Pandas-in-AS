@@ -30,7 +30,7 @@ class SwConfigurationGenerator:
         ET.register_namespace("", SW_CONFIGURATION_NAMESPACE)
         root = deepcopy(self.template_root)
         cyclic_5 = root.find("sw:TaskClass[@Name='Cyclic#5']", NS)
-        if  cyclic_5 is None:
+        if cyclic_5 is None:
             raise ValueError(
                 f"TaskClass 'Cyclic#5' fehlt in {self.template_path}"
             )

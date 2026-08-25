@@ -64,7 +64,7 @@ class SwConfigurationGeneratorTest(unittest.TestCase):
         self.assertIn("Allgemein", task_names)
         self.assertIn("IOMON", task_names)
         self.assertIn("SAST", task_names)
-        self.assertNotIn("NSx0061a", task_names)
+        self.assertIn("NSx0061a", task_names)
         cyclic_5 = root.find("sw:TaskClass[@Name='Cyclic#5']", NS)
         self.assertEqual(
             ["AAA0001"],
