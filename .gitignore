@@ -22,3 +22,6 @@ venv/
 
 #Var_EPLAN
 *Datenpunktliste_von_Programmierung/
+
+*build/
+
