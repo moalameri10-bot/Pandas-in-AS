@@ -9,7 +9,7 @@ from SastcGenerator import SastcGenerator
 from Package import Package
 from IODateien import IODateien
 from BurklimatNG import BurklimatNG
-from HardwareGenerator import HardwareGenerator
+from HardwareKonfig import HardwareGenerator
 from DataValidator import DataValidationError, DataValidator
 from SwConfigurationGenerator import SwConfigurationGenerator
 

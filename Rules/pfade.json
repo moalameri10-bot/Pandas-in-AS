@@ -4,7 +4,7 @@
   "datenpunkt_dir": ["project_dir", "Datenpunktliste_von_Programmierung"],
   "import_dir": ["project_dir", "SPS_Import_Dateien"],
   "hardware_dir": ["import_dir", "Hardware"], 
-  "hardware_template_path": ["data_dir", "Hardware.hw"],
+  "hardware_template_path": ["data_dir", "Hardware_neu.hw"],
   "datenpunkt_import_dir": ["import_dir", "Datenpunktliste"],
   "excel_path_output": ["datenpunkt_import_dir","DP_Liste.xlsx"],
   "hw_ordner":["import_dir", "HW_konfiguration"],
