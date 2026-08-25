@@ -37,7 +37,7 @@ class SwConfigurationGenerator:
 
         for task in list(cyclic_5):
             source = str(task.get("Source", ""))
-            if source.startswith(("Anwendung.Anlagen.", "Anwendung.Hardware.")):
+            if source.startswith( "Anwendung.Hardware."):
                 cyclic_5.remove(task)
 
         for plant_name in self.plant_names(df):
