@@ -8,9 +8,9 @@
 	 * IO mapping file
 	 ********************************************************************)
 VAR_CONFIG
-	Cyclic#4.::CMR_ModuleOk AT %IX."X20CMR100".ModuleOk;
-	::CMR_RelHumidity AT %IW."X20CMR100".RelHumidity;
-	::CMR_Temperature_RAW AT %IW."X20CMR100".Temperature;
+	Cyclic#4.::CMR_ModuleOk AT %IX."X20CMR100-KF1".ModuleOk;
+	::CMR_RelHumidity AT %IW."X20CMR100-KF1".RelHumidity;
+	::CMR_Temperature_RAW AT %IW."X20CMR100-KF1".Temperature;
     ::int_StatusBatterie AT %IB."PLC1".BatteryStatusCPU;
 	::int_TempCpu AT %IW."PLC1".TemperatureCPU;
     *<AUTO_INSERT>

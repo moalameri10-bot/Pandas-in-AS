@@ -10,7 +10,8 @@ class IODateien:
         self.code = self.code.replace(
         "// <AUTO_INSERT>",
         "// <AUTO_INSERT>\n"
-        +'    strcpy(IOMonitor[0].Name, "Baugr. X20CS1030");\n'
+        +'    strcpy(IOMonitor[0].Name, "Baugr. X20CMR100-KF1");\n'
+        +'    strcpy(IOMonitor[1].Name, "Baugr. X20CS1030-KF2");\n'
         + self._generate_code(df)[0])
 
     def add_mapping_code(self, df):
@@ -18,7 +19,8 @@ class IODateien:
         self.var_code = self.var_code.replace(
             "    *<AUTO_INSERT>",
             self._generate_code(df)[1]+
-            '	::IOMON:IOMonitor[0].PortState AT %IX."X20CS1030".ModuleOk;\n'+
+            '	::IOMON:IOMonitor[0].PortState AT %IX."X20CMR100-KF1".ModuleOk;\n'+
+            '	::IOMON:IOMonitor[1].PortState AT %IX."X20CS1030-KF2".ModuleOk;\n'+
             self._generate_code(df)[2]
         )
 
@@ -62,7 +64,7 @@ class IODateien:
         df_valid_2["prev_mod"] = df_valid_2["Modul-Nr."].shift(1)
         df_valid_2["new_module"] = df_valid_2["Modul-Nr."] != df_valid_2["prev_mod"]
 
-        zaehler = 1
+        zaehler = 2
         lines_mapping2 = []
         lines_monitor=[]
         for _, row in df_valid_2.iterrows():
