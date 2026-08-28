@@ -219,7 +219,7 @@ def create_BkSgSt_Network(klarterxtganz,datenpunkt,networks,
 
 		coil1 = ET.SubElement(row7,"coil")
 		coil1.set("type","open")
-		coil1.set("name",datenpunkt+"_AlMk")
+		coil1.set("name",datenpunkt[:10]+"R"+datenpunkt[11:]+"_AlMk")
 
 		row8=ET.SubElement(network,"row")
 
