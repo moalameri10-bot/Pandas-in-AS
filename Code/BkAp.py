@@ -171,7 +171,7 @@ def create_BkAp_Network(klarterxtganz,datenpunkt,networks,
 
     analog=ET.SubElement(row5,"analog")
     analog.set("type","output")
-    analog.set("name",datenpunkt+"_AlMk")
+    analog.set("name",datenpunkt[:9]+"DB"+datenpunkt[11:]+"_AlMk")
 
     functionblock13 =ET.SubElement(row5, "functionblock")
     functionblock13.set("position","middle")

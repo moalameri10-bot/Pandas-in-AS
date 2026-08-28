@@ -102,7 +102,7 @@
   },
   "Drahtbruch": {
     "conditions": [
-      "lambda row, datapoint_set: (str(row['Datenpunkte(14)'])[:7] + 'DBxx' + str(row['Datenpunkte(14)'])[11:]) in datapoint_set"
+      "lambda row, datapoint_set: (str(row['Datenpunkte(14)'])[:9] + 'DB' + str(row['Datenpunkte(14)'])[11:]) in datapoint_set"
     ],
     "else_actions": [
       {
