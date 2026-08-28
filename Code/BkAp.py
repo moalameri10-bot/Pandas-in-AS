@@ -169,9 +169,9 @@ def create_BkAp_Network(klarterxtganz,datenpunkt,networks,
     output6.set("name","AlMk")
     #empty15 = ET.SubElement(row5, "empty")
 
-    analog=ET.SubElement(row5,"analog")
-    analog.set("type","output")
-    analog.set("name",datenpunkt[:9]+"DB"+datenpunkt[11:]+"_AlMk")
+    coil=ET.SubElement(row5,"coil")
+    coil.set("type","open")
+    coil.set("name",datenpunkt[:9]+"DB"+datenpunkt[11:]+"_AlMk")
 
     functionblock13 =ET.SubElement(row5, "functionblock")
     functionblock13.set("position","middle")

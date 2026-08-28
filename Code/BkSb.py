@@ -7,7 +7,7 @@ def create_BkSb_Network(klarterxtganz,datenpunkt,networks,typ_flag):
     network = ET.SubElement(networks, "network")
     network.set("label", typ_flag)
     network.set("comment", klarterxtganz)
-    network.set("row", "11")
+    network.set("row", "14")
     network.set("column", "0")
     network.set("commented", "0")
 
@@ -112,7 +112,7 @@ def create_BkSb_Network(klarterxtganz,datenpunkt,networks,typ_flag):
     
     row6 =ET.SubElement(network, "row")
 
-    contact2= ET.SubElement(row5,"contact")
+    contact2= ET.SubElement(row6,"contact")
     contact2.set("type", "open")
     contact2.set("name", datenpunkt[:7] + "BMxx" + datenpunkt[11:] + "_Wert")
     
@@ -151,11 +151,11 @@ def create_BkSb_Network(klarterxtganz,datenpunkt,networks,typ_flag):
     functionblock71.set("type","BkSb")
 
 
-    input71=ET.SubElement(functionblock6,"input")
+    input71=ET.SubElement(functionblock71,"input")
     input71.set("name","RmgS2")
 
-    output4=ET.SubElement(functionblock6,"output")
-    output4.set("name","RmvSb")
+    output47=ET.SubElement(functionblock71,"output")
+    output47.set("name","RmvSb")
     
     empty71 = ET.SubElement(row7, "empty")
 
@@ -193,8 +193,8 @@ def create_BkSb_Network(klarterxtganz,datenpunkt,networks,typ_flag):
     functionblock82.set("type","BkAl")
 
 
-    output6=ET.SubElement(functionblock82,"output")
-    output6.set("name","SyErr")
+    output66=ET.SubElement(functionblock82,"output")
+    output66.set("name","SyErr")
 
     empty84 = ET.SubElement(row8, "empty")
 
@@ -262,12 +262,12 @@ def create_BkSb_Network(klarterxtganz,datenpunkt,networks,typ_flag):
 
     empty18 = ET.SubElement(row12, "empty")
 
-    functionblock10 =ET.SubElement(row11,"functionblock")
-    functionblock10.set("position","bottom")
-    functionblock10.set("type","BkSb")
+    functionblock110 =ET.SubElement(row12,"functionblock")
+    functionblock110.set("position","bottom")
+    functionblock110.set("type","BkSb")
 
-    input9=ET.SubElement(functionblock10,"input")
-    input9.set("name","Stoe")
+    input99=ET.SubElement(functionblock110,"input")
+    input99.set("name","Stoe")
 
     empty128 = ET.SubElement(row12, "empty")
 
