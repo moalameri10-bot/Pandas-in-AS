@@ -1,7 +1,7 @@
 {
-  "BkAp": {
+"BkAp": {
     "conditions": [
-      "lambda row, df: any(x in str(row['Signal-art']) for x in ['PT100','2 - 10','4 - 20'])"
+        "lambda row, df: bool(__import__('re').search(r'(?:PT\\s*100|2\\s*[-–—−]\\s*10|4\\s*[-–—−]\\s*20)', str(row['Signal-art']), __import__('re').IGNORECASE))"
     ],
     "actions":[
       {
