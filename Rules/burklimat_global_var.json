@@ -25,7 +25,7 @@
     ],
     "actions": [
       {
-        "template": "{VarName} : BkBa := (BAmax:=1,Klartext:='{VarText}',Gruppe:='{VarGruppe}',BA0_Name:='Aus',BA1_Name:='Ein'); (*{VarText}*)"
+        "template": "{VarName} : BkBa := (BAmax:={VarBAmax},Klartext:='{VarText}',Gruppe:='{VarGruppe}',BA0_Name:='Aus',BA1_Name:='Ein'); (*{VarText}*)"
       }
     ]
   },
@@ -45,7 +45,7 @@
     ],
     "actions": [
       {
-        "template": "{VarName} : BkRk := (KposXW:=1,KposY:=1,Klartext:='{VarText}',UnitY:='%',Unit:='°C',Gruppe:='{VarGruppe}',Ymax:=1000,Ymin:=0,Kp:=100,Ti:=300,OG:=1000,UG:=0,Int:=1,Xwg:=1,Y0:=0); (*{VarText}*)"
+        "template": "{VarName} : BkRk := (KposXW:=1,KposY:=1,Klartext:='{VarText}',UnitY:='%',Unit:='{VarUnit}',Gruppe:='{VarGruppe}',Ymax:=1000,Ymin:=0,Kp:=100,Ti:=300,OG:=1000,UG:=0,Int:=1,Xwg:=1,Y0:=0); (*{VarText}*)"
       }
     ]
   },
@@ -100,3 +100,4 @@
     ]
   }
 }
+

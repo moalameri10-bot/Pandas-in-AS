@@ -73,7 +73,14 @@ class BurklimatNG:
                         
                     
         return lines
-      
+
+    def skaliere_wert(self,wert, komma):
+        wert = str(wert).strip()
+
+        if not wert:
+            return "0"
+
+        return str(round(float(wert.replace(",", ".")) * 10**komma)) 
     def _var_based_on_burklimat_typ(self, row, lines) -> str:
         """
         Ergänzt weitere Zeilen je nach Burklimat‑Typ mit Template‑Strings.
@@ -86,16 +93,18 @@ class BurklimatNG:
             if self.rules_engine.conditions_fulfilled(method, datentyp, row, None):
 
                 for action in self.rules_engine.get_actions(method, datentyp):
-
+                    komma_raw = str(row["Komma-position"]).strip()
+                    komma = int(float(komma_raw.replace(",", "."))) if komma_raw else 0
                     values = {
                         "VarName": str(row["Datenpunkte(14)"]),
                         "VarText": str(row["Klartext(maximal 42 Zeichen)"]),
                         "VarGruppe": str(row["Datenpunkte(14)"])[:7],
                         "VarUnit": str(row["Einheit"]),
-                        "VarKomma": str(row["Komma-position"]),
-                        "VarAktWertmin": str(row["AP/SWmin"]),
-                        "VarAktWertmax": str(row["AP/SWmax"]),
-                        "VarSwaut": str(row["SWaut"])
+                        "VarKomma": str(komma),
+                        "VarAktWertmin": self.skaliere_wert(row["AP/SWmin"], komma),
+                        "VarAktWertmax": self.skaliere_wert(row["AP/SWmax"], komma),
+                        "VarSwaut": self.skaliere_wert(row["SWaut"], komma),
+                        "VarBAmax": str(row["BAmax"]),
                     }
                     template = action["template"].format(**values)                       
                     lines.append(template)

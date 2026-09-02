@@ -149,6 +149,7 @@ def _add_conditional_formatting(ws, columns, last_row):
     decimal_position = _column(columns, "Komma-position")
     minimum = _column(columns, "AP/SWmin")
     maximum = _column(columns, "AP/SWmax")
+    automatik =_column(columns, "SWaut")
     io_type = _column(columns, "Typ")
     signal_type = _column(columns, "Signal-art")
 
@@ -159,6 +160,7 @@ def _add_conditional_formatting(ws, columns, last_row):
     decimal = get_column_letter(decimal_position)
     minimum_letter = get_column_letter(minimum)
     maximum_letter = get_column_letter(maximum)
+    aut = get_column_letter(automatik)
     io_type_letter = get_column_letter(io_type)
     signal = get_column_letter(signal_type)
 
