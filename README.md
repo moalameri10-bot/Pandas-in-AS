@@ -20,6 +20,18 @@ Dieses Programm verarbeitet Datenpunkte und erzeugt daraus die benötigten Impor
 
 > **Hinweis für die Entwicklung:** Die Datei `build_exe.bat` im Projektordner wird für die normale Generierung nicht benötigt. Sie dient ausschließlich dazu, nach Änderungen am Programmcode eine neue ausführbare EXE-Datei zu erstellen.
 
+## Klappenvarianten
+
+Für Datenpunkte mit Datentyp `BkSbKl` wird die LD-Variante automatisch anhand der zugehörigen Meldungen ausgewählt:
+
+| Vorhandene Meldungen | Variante | Beschaltung |
+| --- | --- | --- |
+| Keine zugehörige `BMxx`-Meldung | `BkSbKlOhBM` | Rückmeldungen über den eigenen Ausgang `S1`, Laufzeit `0`, ohne `BkAl`. |
+| `BMxx` vorhanden, `OExx` fehlt | `BkSbKlOhOe` | Zwei BM-Rückmeldungen, konfigurierte Laufzeit direkt an `Lfz`, `Rmv` direkt an `BkAl`. |
+| `BMxx` und `OExx` vorhanden | `BkSbKl` | Bestehende Variante mit örtlicher Meldung. |
+
+Bei `BkSbKlOhOe` verwendet `Rmg1` die BM-Nummer des SB-Datenpunkts und `Rmg0` die folgende BM-Nummer. Fehlt die zugehörige `SBxR`-Meldung, bleibt der Alarmbaustein wie bisher mit `BITTE BESCHALTEN` gekennzeichnet.
+
 ## Import in Automation Studio
 
 > **Empfehlung:** Das Automation-Studio-Projekt sollte während des Kopierens oder Ersetzens der erzeugten Dateien vollständig geschlossen sein. Dadurch werden Dateisperren, unvollständige Aktualisierungen und der mögliche Verlust noch nicht gespeicherter Änderungen vermieden. Das Projekt sollte erst nach Abschluss aller Kopiervorgänge wieder in Automation Studio geöffnet werden.

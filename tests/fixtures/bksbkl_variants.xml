@@ -1,0 +1,115 @@
+<networks maxcolumn="0">
+	<network label="DO_flag_3" comment="BkSbKlOhBM" row="7" column="0" commented="0">
+		<row>
+			<empty />
+			<functionblock position="header" name="RLT0001SBxx451" type="BkSbKl" />
+			<empty />
+		</row>
+		<row>
+			<contact type="open" name="M_RLT0001SBxx451" />
+			<functionblock position="top" type="BkSbKl"><input name="Frg" /><output name="S1" /></functionblock>
+			<coil type="open" name="DO_RLT0001SBxx451" />
+		</row>
+		<row>
+			<contact type="closed" name="RLT0001SBxx451.S1" />
+			<functionblock position="middle" type="BkSbKl"><input name="Rmg0" /><output name="Rmv" /></functionblock>
+			<empty />
+		</row>
+		<row>
+			<contact type="open" name="RLT0001SBxx451.S1" />
+			<functionblock position="middle" type="BkSbKl"><input name="Rmg1" /><output name="SyErr" /></functionblock>
+			<empty />
+		</row>
+		<row>
+			<analog type="input" name="0" />
+			<functionblock position="middle" type="BkSbKl"><input name="Lfz" /></functionblock>
+			<empty />
+		</row>
+		<row>
+			<empty />
+			<functionblock position="middle" type="BkSbKl"><input name="Stoe" /></functionblock>
+			<empty />
+		</row>
+		<row>
+			<empty />
+			<functionblock position="bottom" type="BkSbKl"><input name="StoeA" /></functionblock>
+			<empty />
+		</row>
+	</network>
+	<network label="" comment="BkSbKlOhOe" row="10" column="0" commented="0">
+		<row>
+			<empty />
+			<functionblock position="header" name="RLT0001SBxx033" type="BkSbKl" />
+			<empty />
+			<empty />
+			<empty />
+			<empty />
+		</row>
+		<row>
+			<contact type="open" name="M_RLT0001SBxx033" />
+			<functionblock position="top" type="BkSbKl"><input name="Frg" /><output name="S1" /></functionblock>
+			<line />
+			<line />
+			<line />
+			<coil type="open" name="DO_RLT0001SBxx033" />
+		</row>
+		<row>
+			<empty />
+			<functionblock position="middle" type="BkSbKl" />
+			<empty />
+			<functionblock position="header" name="RLT0001SBxR033" type="BkAl" />
+			<empty />
+		</row>
+		<row>
+			<contact type="open" name="RLT0001BMxx034_Wert" />
+			<functionblock position="middle" type="BkSbKl"><input name="Rmg0" /><output name="Rmv" /></functionblock>
+			<line />
+			<functionblock position="top" type="BkAl"><input name="Al" /><output name="Ausl" /></functionblock>
+			<empty />
+		</row>
+		<row>
+			<contact type="open" name="RLT0001BMxx033_Wert" />
+			<functionblock position="middle" type="BkSbKl"><input name="Rmg1" /><output name="SyErr" /></functionblock>
+			<empty />
+			<functionblock position="middle" type="BkAl"><output name="AlMk" /></functionblock>
+			<empty />
+		</row>
+		<row>
+			<analog type="input" name="CONST_Lfz_KlappeAufZu" />
+			<functionblock position="middle" type="BkSbKl"><input name="Lfz" /></functionblock>
+			<empty />
+			<functionblock position="middle" type="BkAl"><output name="SyErr" /></functionblock>
+			<empty />
+		</row>
+		<row>
+			<empty />
+			<functionblock position="middle" type="BkSbKl"><input name="Stoe" /></functionblock>
+			<empty />
+			<functionblock position="middle" type="BkAl" />
+			<empty />
+		</row>
+		<row>
+			<empty />
+			<functionblock position="bottom" type="BkSbKl"><input name="StoeA" /></functionblock>
+			<empty />
+			<functionblock position="middle" type="BkAl" />
+			<empty />
+		</row>
+		<row>
+			<contact type="open" name="QUITTIERUNG" />
+			<line />
+			<line />
+			<line />
+			<functionblock position="middle" type="BkAl"><input name="Quit" /></functionblock>
+			<empty />
+		</row>
+		<row>
+			<empty />
+			<empty />
+			<empty />
+			<empty />
+			<functionblock position="bottom" type="BkAl" />
+			<empty />
+		</row>
+	</network>
+</networks>

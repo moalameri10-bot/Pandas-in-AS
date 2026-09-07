@@ -35,6 +35,15 @@
     ]
   },
 
+  "klappe_ohne_oertlich": {
+    "conditions": [
+      "lambda row, datapoint_set: (str(row['Datenpunkte(14)'])[:7] + 'OExx' + str(row['Datenpunkte(14)'])[11:]) not in datapoint_set"
+    ],
+    "actions": [
+      { "modify_datentyp": { "BkSbKl": "BkSbKlOhOe" } }
+    ]
+  },
+
   "betriebsmeldung": {
     "conditions": [
       "lambda row, datapoint_set: (str(row['Datenpunkte(14)'])[:7] + 'BMxx' + str(row['Datenpunkte(14)'])[11:]) in datapoint_set"
@@ -48,7 +57,8 @@
       {
         "modify_datentyp": {
           "BkSbOert": "BkSbOertOhBM",
-          "BkSbKl":"BkSbKlOhBM"
+          "BkSbKl":"BkSbKlOhBM",
+          "BkSbKlOhOe":"BkSbKlOhBM"
         }
       }
     ]
