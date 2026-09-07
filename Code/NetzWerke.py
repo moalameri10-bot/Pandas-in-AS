@@ -17,6 +17,8 @@ class NetworkType(Enum):
     BKSB_OERT = "BkSbOert"
     BKSB_OERT_OHBM = "BkSbOertOhBM"
     BKSB_KL = "BkSbKl"
+    BKSB_KL_OHBM ="BkSbKlOhBM"
+    BKSB_KL_OhOe = "BkSbKlOhOe"
     BKSGST = "BkSgSt"
     BKSGST_OHG = "BkSgStOhG"
     BKSGST_OERT = "BkSgStOert"
@@ -81,6 +83,8 @@ def create_default_registry() -> NetworkRegistry:
     from BkSb import create_BkSb_Network
     from BkSbOhRMV import create_BkSbOhRMV_Network
     from BkSbKl import create_BkSbKl_Network
+    from BkSbKlOhBM import create_BkSbKlOhBM_Network
+    from BkSbKlOhOe import create_BkSbKlOhOe_Network
     from BkSgSt import create_BkSgSt_Network
     from BkSgStOhG import create_BkSgSt_OhG_Network
     from BkSgStOertlich import create_BkSgSt_Oertlich_Network
@@ -98,6 +102,8 @@ def create_default_registry() -> NetworkRegistry:
     registry.register(NetworkType.BKSB_OERT, create_BkSb_Oertlich_Network)
     registry.register(NetworkType.BKSB_OERT_OHBM, create_BkSb_Oertlich_OhBM_Network)
     registry.register(NetworkType.BKSB_KL, create_BkSbKl_Network)
+    registry.register(NetworkType.BKSB_KL_OHBM, create_BkSbKlOhBM_Network)
+    registry.register(NetworkType.BKSB_KL_OhOe, create_BkSbKlOhOe_Network)
     registry.register(NetworkType.BKSGST, create_BkSgSt_Network)
     registry.register(NetworkType.BKSGST_OHG, create_BkSgSt_OhG_Network)
     registry.register(NetworkType.BKSGST_OERT, create_BkSgSt_Oertlich_Network)

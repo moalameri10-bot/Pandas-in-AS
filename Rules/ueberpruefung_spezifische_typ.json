@@ -47,7 +47,8 @@
     "else_actions": [
       {
         "modify_datentyp": {
-          "BkSbOert": "BkSbOertOhBM"
+          "BkSbOert": "BkSbOertOhBM",
+          "BkSbKl":"BkSbKlOhBM"
         }
       }
     ]
