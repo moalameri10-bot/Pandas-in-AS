@@ -1,7 +1,7 @@
 import xml.etree.ElementTree as ET
 
 
-def create_BkSbOhRMV_Network(klarterxtganz,datenpunkt,networks,typ_flag):
+def create_BkSbOhRMV_Network(klarterxtganz,datenpunkt,networks,typ_flag,sm_almk):
 
 
     network = ET.SubElement(networks, "network")
@@ -166,8 +166,16 @@ def create_BkSbOhRMV_Network(klarterxtganz,datenpunkt,networks,typ_flag):
     empty17 = ET.SubElement(row10, "empty")
 
     row11 =ET.SubElement(network, "row")
-
-    empty18 = ET.SubElement(row11, "empty")
+    
+    if sm_almk == 1:
+        sm_almk_wert= datenpunkt[:7] + "SMxx" + datenpunkt[11:] + "_AlMk"
+    
+        contact5=ET.SubElement(row11, "contact")
+        contact5.set("type", "open")
+        contact5.set("name", sm_almk_wert)
+    else:
+        empty63= ET.SubElement(row11, "empty")
+    
 
     functionblock10 =ET.SubElement(row11,"functionblock")
     functionblock10.set("position","bottom")

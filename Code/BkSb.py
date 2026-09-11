@@ -1,7 +1,7 @@
 import xml.etree.ElementTree as ET
 
 
-def create_BkSb_Network(klarterxtganz,datenpunkt,networks,typ_flag):
+def create_BkSb_Network(klarterxtganz,datenpunkt,networks,typ_flag,sm_almk):
 
 
     network = ET.SubElement(networks, "network")
@@ -260,8 +260,16 @@ def create_BkSb_Network(klarterxtganz,datenpunkt,networks,typ_flag):
 
     row12 =ET.SubElement(network, "row")
 
-    empty18 = ET.SubElement(row12, "empty")
+    if sm_almk == 1:
+        sm_almk_wert= datenpunkt[:7] + "SMxx" + datenpunkt[11:] + "_AlMk"
+    
+        contact5=ET.SubElement(row12, "contact")
+        contact5.set("type", "open")
+        contact5.set("name", sm_almk_wert)
 
+    else:
+        empty63= ET.SubElement(row12, "empty")
+        
     functionblock110 =ET.SubElement(row12,"functionblock")
     functionblock110.set("position","bottom")
     functionblock110.set("type","BkSb")
